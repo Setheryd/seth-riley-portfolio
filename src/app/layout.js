@@ -1,40 +1,71 @@
-// src/app/layout.js
 import './globals.css';
 import VisualEffectsInitializer from './components/VisualEffectsInitializer';
+import { site } from './data';
+
+const description =
+  'Seth Riley is a data and platform engineer focused on site reliability, infrastructure, and production data systems. Open to relocation to Austin, TX.';
 
 export const metadata = {
-  title: "Seth Riley | Data Engineer & AI Solutions Architect",
-  description: "The portfolio of Seth Riley, a technical leader specializing in data engineering, AI solutions, and full-stack development on Azure and OCI.",
-  metadataBase: new URL('https://seth-riley-portfolio.example'),
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} | ${site.title}`,
+    template: `%s | ${site.name}`,
+  },
+  description,
+  applicationName: `${site.name} Portfolio`,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  keywords: [
+    'Seth Riley',
+    'Site Reliability Engineer',
+    'Platform Engineer',
+    'Data Engineer',
+    'Infrastructure',
+    'Austin TX',
+  ],
+  alternates: {
+    canonical: '/',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
-    apple: '/apple-touch-icon.png'
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'Seth Riley | Data Engineer & AI Solutions Architect',
-    description: 'Portfolio and work of Seth Riley: data engineering, AI, full-stack.',
+    title: `${site.name} | ${site.title}`,
+    description,
     url: '/',
-    siteName: 'Seth Riley Portfolio',
+    siteName: `${site.name} Portfolio`,
     images: [
-      { url: '/og-card.png', width: 1200, height: 630, alt: 'Seth Riley Portfolio' }
+      {
+        url: '/og-card.png',
+        width: 1200,
+        height: 630,
+        alt: `${site.name} — ${site.title}`,
+      },
     ],
     locale: 'en_US',
-    type: 'website'
+    type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Seth Riley | Data Engineer & AI Solutions Architect',
-    description: 'Portfolio and work of Seth Riley: data engineering, AI, full-stack.',
-    images: ['/og-card.png']
+    title: `${site.name} | ${site.title}`,
+    description,
+    images: ['/og-card.png'],
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    // Add suppressHydrationWarning here
     <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning> 
+      <body suppressHydrationWarning>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
         <VisualEffectsInitializer />
       </body>

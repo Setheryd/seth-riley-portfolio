@@ -101,8 +101,8 @@ const WebsiteCard = ({ website }) => {
 
 export default function Websites() {
   return (
-    <section className={`${pageStyles.section} gradient-bg`}>
-      <h2 className={`${pageStyles.sectionTitle} fade-in-up hero-gradient`}>My Websites</h2>
+    <section id="websites" className={`${pageStyles.section} gradient-bg`} aria-labelledby="websites-heading">
+      <h2 id="websites-heading" className={`${pageStyles.sectionTitle} fade-in-up hero-gradient`}>My Websites</h2>
       <div className={styles.websitesGrid}>
         {websites.map((site, index) => (
           <div key={site.name} className="fade-in-up" style={{ animationDelay: `${index * 0.2}s` }}>
