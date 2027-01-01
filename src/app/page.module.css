@@ -53,8 +53,20 @@
   font-size: 1.5rem;
   font-weight: 500;
   color: var(--text-secondary);
-  margin-bottom: 2rem;
+  margin-bottom: 0.75rem;
   max-width: 600px;
+}
+
+.relocationBadge {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--card-background);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .heroDescription {
@@ -67,6 +79,7 @@
 
 .heroActions {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -113,6 +126,14 @@
   margin-bottom: 3rem;
   letter-spacing: -0.02em;
   composes: text-reveal from './visual-effects.css';
+}
+
+.sectionSubtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: -1.5rem auto 2.5rem;
+  line-height: 1.6;
 }
 
 /* --- Project Grid & Cards --- */
@@ -202,6 +223,7 @@
   gap: 1.5rem;
 }
 
+.skillCategory h3,
 .skillCategory h4 {
   font-size: 1rem;
   font-weight: 500;
@@ -354,6 +376,7 @@
   .heroSubtitle { font-size: 1.2rem; }
   .grid { grid-template-columns: 1fr; }
   .skillCategory { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .skillCategory h3,
   .skillCategory h4 { width: auto; }
 }
 
@@ -370,6 +393,7 @@
   gap: 1.5rem;
 }
 
+.skillCategory h3,
 .skillCategory h4 {
   font-size: 1.1rem;
   font-weight: 500;
@@ -417,12 +441,36 @@
     align-items: stretch;
     gap: 1rem;
   }
+  .skillCategory h3,
   .skillCategory h4 {
     width: auto;
     padding-top: 0;
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 0.75rem;
   }
+}
+
+.contactCard {
+  max-width: 700px;
+  margin: 0 auto;
+  background: var(--card-background);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.contactCard p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.resumeNote {
+  font-size: 0.9rem;
+}
+
+.contactCard .heroActions {
+  margin-top: 1.25rem;
 }
 
 /* --- NEW HERO STYLES WITH HEADSHOT (Add to bottom of page.module.css) --- */
