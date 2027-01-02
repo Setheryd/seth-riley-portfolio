@@ -1,68 +1,69 @@
-import Image from 'next/image';
-import styles from '@/app/page.module.css';
-import headshot from '@/app/assets/headshot.png';
-import { site } from '@/app/data';
+"use client";
 
-const Hero = () => (
-  <section className={`${styles.hero} gradient-bg`} aria-labelledby="hero-name">
-    <div className={`${styles.heroTextContainer} fade-in-left`}>
-      <h1 id="hero-name" className={`${styles.heroTitle} hero-gradient hero-name-shine`}>
-        {site.name}
-      </h1>
-      <h2 className={styles.heroSubtitle}>{site.title}</h2>
-      <p className={styles.relocationBadge}>{site.relocation}</p>
-      <p className={styles.heroDescription}>
-        I build and operate reliable platform infrastructure — Linux, containers, scheduled jobs,
-        and cloud services — with a data and AI background that helps me keep production systems
-        observable, recoverable, and useful to the business.
-      </p>
-      <div className={styles.heroActions}>
-        <a href="#projects" className={`${styles.ctaButton} hover-lift work-frosted-glass`}>
-          View My Work
-        </a>
-        <a
-          href={site.resumePath}
-          className={`${styles.secondaryButton} hover-lift`}
-          download
-        >
-          Download Résumé
-        </a>
-        <a
-          href={site.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${styles.secondaryButton} hover-lift linkedin-frosted-glass`}
-        >
-          Connect on LinkedIn
-        </a>
-      </div>
-    </div>
+import Image from "next/image";
+import { site } from "@/app/data";
+import CommitHeatmap from "./CommitHeatmap";
+import ThemeSwitcher from "./ThemeSwitcher";
+import { useLook } from "./ThemeProvider";
 
-    <div className={`${styles.heroImageContainer} fade-in-right scale-in`}>
-      <Image
-        src={headshot}
-        alt="Headshot of Seth Riley, Data and Platform Engineer focused on site reliability"
-        width={280}
-        height={280}
-        priority={true}
-        className={`${styles.heroImage} animated-svg`}
-      />
-      <div className="hero-orbit" aria-hidden="true">
-        <span className="hero-orbit-dot dot-sm" style={{ transform: 'translate(-50%, -50%) rotate(15deg)' }} />
-        <span className="hero-orbit-dot dot-md" style={{ transform: 'translate(-50%, -50%) rotate(120deg)' }} />
-        <span className="hero-orbit-dot dot-lg" style={{ transform: 'translate(-50%, -50%) rotate(240deg)' }} />
+export default function Hero() {
+  const { look } = useLook();
+
+  return (
+    <section id="overview" className="hero section" aria-labelledby="hero-name">
+      <div className="hero-copy">
+        <p className="kicker">
+          {look === "cinematic" ? <span className="kicker-dot" aria-hidden="true" /> : null}
+          {look === "console" ? "Operator session" : "Platform · data · reliability"}
+        </p>
+        {look === "cinematic" ? (
+          <h1 id="hero-name" className="hero-name hero-name-stack">
+            <span className="sr-only">{site.name}</span>
+            <span aria-hidden="true" className="hero-name-track">
+              {["Seth", "Riley"].map((word, wordIndex) => (
+                <span className="hero-name-line" key={word}>
+                  {word.split("").map((letter, index) => (
+                    <span key={`${word}-${letter}-${index}`} className="hero-letter" style={{ "--i": wordIndex * 5 + index }}>
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          </h1>
+        ) : (
+          <h1 id="hero-name" className="hero-name">{site.name}</h1>
+        )}
+        <p className="hero-title">{site.title}</p>
+        <p className="lede">{site.summary}</p>
+        <p className="seeking">{site.seeking}</p>
+        <div className="actions">
+          <a className="btn btn-primary" href={site.resumePath}>Download résumé</a>
+          <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a className="btn" href={`mailto:${site.email}`}>Email</a>
+        </div>
+        <ThemeSwitcher placement="hero" />
+        {look === "clean" ? <CommitHeatmap /> : null}
       </div>
 
-      <svg
-        className={`${styles.heroImageFrame} animated-svg`}
-        viewBox="0 0 100 100"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <circle cx="50" cy="50" r="48" />
-      </svg>
-    </div>
-  </section>
-);
-
-export default Hero;
+      <figure className={look === "cinematic" ? "portrait portrait-cinematic" : look === "clean" ? "portrait portrait-clean" : "portrait portrait-console"}>
+        {look === "cinematic" ? (
+          <>
+            <span className="portrait-corner tl" aria-hidden="true" />
+            <span className="portrait-corner tr" aria-hidden="true" />
+            <span className="portrait-corner bl" aria-hidden="true" />
+            <span className="portrait-corner br" aria-hidden="true" />
+          </>
+        ) : null}
+        {look === "clean" ? <span className="portrait-wire" aria-hidden="true" /> : null}
+        <Image src="/assets/headshot.webp" alt="Seth Riley" width={420} height={420} priority />
+        {look === "cinematic" ? (
+          <figcaption className="portrait-caption">
+            <span>ID · SR-01</span>
+            <span>STATUS · OPEN</span>
+          </figcaption>
+        ) : null}
+      </figure>
+    </section>
+  );
+}

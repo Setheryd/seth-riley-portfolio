@@ -1,243 +1,181 @@
-// src/app/data.js
-// Single source of truth for portfolio content.
-// Public repo: keep descriptions high-level. No secrets, hostnames, IPs, or account data.
+// Shared portfolio content. Public copy only: no secrets, hostnames, PHI, or unverified savings.
 
 export const site = {
   name: "Seth Riley",
-  title: "Data & Platform Engineer / Site Reliability",
+  title: "Director of Data Engineering & AI Solutions",
   url: "https://www.seth-riley.com",
   linkedin: "https://www.linkedin.com/in/seth-riley/",
+  email: "seth.riley@comcast.net",
   resumePath: "/resume.pdf",
-  relocation: "Open to relocation: Austin, TX",
+  location: "Zionsville, Indiana",
+  seeking: "Seeking SRE and platform infrastructure work. Open to relocation to Austin or Bastrop, Texas.",
+  summary:
+    "I came up from analyst to developer. I design the warehouse, ship the API, and stay with the platform after it is in production.",
 };
 
-export const projects = [
+export const navItems = [
+  { id: "overview", label: "Overview" },
+  { id: "mission", label: "About" },
+  { id: "reveal", label: "Reveal" },
+  { id: "rack", label: "Rack" },
+  { id: "how", label: "How I build" },
+  { id: "acceling", label: "Acceling" },
+  { id: "sre", label: "Reliability" },
+  { id: "fit", label: "Fit" },
+  { id: "homelab", label: "Lab" },
+  { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "rig", label: "Venture" },
+  { id: "contact", label: "Contact" },
+];
+
+export const mission = {
+  heading: "About",
+  paragraphs: [
+    "I moved from analyst to developer because reading the data was not enough. I do not just query the database; I design and build the warehouse itself. I do not just consume an API; I build the service that serves it, and I stay with the system after it ships.",
+    "At Acceling Software I am Director of Data Engineering & AI Solutions. The work covers data engineering, software engineering, data design, and AI solutions for the Autosync platform used by home health agencies, including Absolute Caregivers and Ability Home Health.",
+    "At Acceling I delivered a 400% revenue uplift from an API-first data product, a 500% increase in operational efficiency, a platform that supported 400% user growth, and automation of more than 90% of manual processing.",
+    "I want that same ownership on platform infrastructure: reliable systems, with gates, alerts, and recovery paths that still work when people depend on them.",
+  ],
+};
+
+export const proof = [
+  { value: "1,465", label: "API routes across 213 endpoint modules" },
+  { value: "564", label: "mapped tables across 3 PostgreSQL databases" },
+  { value: "386", label: "Alembic migrations across those 3 databases" },
+  { value: "1,404", label: "backend test files" },
+  { value: "181", label: "frontend pages and 1,086 UI components" },
+  { value: "632", label: "frontend test files" },
+  { value: "3,500+", label: "commits I authored across the Acceling platform repos" },
+  { value: "750+", label: "Markdown engineering docs across the Acceling repos" },
+];
+
+export const howIBuild = {
+  heading: "How I build",
+  lead: "I am language-agnostic because the job is the system, and the tools include frontier models.",
+  paragraphs: [
+    "I work in Cursor with Composer, Grok, and Grok Bot agents, and I pick the model for the task. A fast model is the right choice for a narrow extraction step. A stronger model is the right choice when the change touches production data or a migration chain.",
+    "The practice is secure by design. In a HIPAA environment, prompt logs keep metadata only. Production writes need an explicit approval. An agent playbook verifies the database target before it changes anything, and it stops after two failed attempts on the same error.",
+    "One example is document intake. A Gemini Flash-Lite model, called through Vertex AI, reads scanned documents and suggests links to the right person or record. The flow is QR, then folder, then an AI suggestion, then human review. The AI never saves a link on its own. Prompt logs keep metadata only, and no PHI is logged.",
+  ],
+  points: [
+    { title: "Right model, right task", detail: "Frontier models and coding agents are a force multiplier. They do not replace review, tests, or a rollback path." },
+    { title: "Human in the loop", detail: "A QR code or a person can confirm a link. A model suggestion stays a suggestion until that review happens." },
+    { title: "Secure by default", detail: "Vertex AI for the covered endpoint, no PHI in logs, no production write without approval, and secrets stay out of git." },
+  ],
+};
+
+export const srePractice = [
   {
-    name: "Distributor price & availability pipeline",
-    href: null,
-    description:
-      "A TD SYNNEX SFTP/API poller running in Docker on a DigitalOcean droplet. It tracks distributor price and availability, sends Discord alerts, and can submit gated auto-POs that stay in dry-run by default.",
-    tags: ["Python", "Docker", "SFTP", "DigitalOcean", "Alerting"],
-    isPrivate: true,
+    title: "Silent failure is still failure",
+    detail: "A scheduled job can exit 0 and still have logged errors. Silent-run detection promotes that run to a failure when the job's own telemetry says so.",
   },
   {
-    name: "eBay market-data sync",
-    href: null,
-    description:
-      "A quota-aware eBay Browse API comp-pricing sync with a 5,000 calls/day budget, a local counter, and a winner-product scanner. Results land in a Postgres warehouse with Alembic migrations, CI, and 39+ tests. The first production run synced 1,500 items with zero errors and zero rate-limit hits.",
-    tags: ["Python", "PostgreSQL", "Alembic", "eBay API", "CI"],
-    isPrivate: true,
+    title: "Scale profiles that match real clients",
+    detail: "The production API uses weekday capacity and overnight scale-to-zero. The night cooldown was lengthened after open tabs caused repeated cold starts.",
   },
   {
-    name: "Publish guard",
-    href: null,
-    description:
-      "A fail-closed pre-publish policy check backed by Postgres, including an Alembic migration, role grants, a refusal audit log, and CI tests against a real Postgres instance.",
-    tags: ["PostgreSQL", "Alembic", "Policy", "CI", "Audit"],
-    isPrivate: true,
+    title: "Fail-open cache",
+    detail: "The Redis L2 cache sits behind an in-process cache. If Redis is unavailable, the request falls back to memory and then the database.",
   },
   {
-    name: "Hybrid on-prem / cloud ops",
-    href: null,
-    description:
-      "Windows servers running Docker services and scheduled jobs, connected over Tailscale, with Azure Container Apps and DigitalOcean on the cloud side.",
-    tags: ["Docker", "Windows", "Tailscale", "Azure", "DigitalOcean"],
-    isPrivate: true,
+    title: "Change safety",
+    detail: "The frontend cutover ran the same commit on the old host and the new one, then rolled back by image tag if needed.",
   },
   {
-    name: "AI agent operations",
-    href: null,
-    description:
-      "A fleet of coordinated AI agents that run procurement operations behind human approval gates.",
-    tags: ["AI Agents", "Automation", "Human-in-the-loop", "Ops"],
-    isPrivate: true,
+    title: "Database change control",
+    detail: "Each PostgreSQL database has its own Alembic chain. A chain-integrity test fails a forked revision graph before deploy.",
   },
   {
-    name: "RIG storefront",
-    href: "https://www.rileyinvestmentgroup.com",
-    description:
-      "Riley Investment Group storefront built with Next.js and Stripe Checkout for direct hardware sales.",
-    tags: ["Next.js", "Stripe", "E-commerce"],
-    isPrivate: false,
-  },
-  {
-    name: "Adhere-API",
-    href: null,
-    description:
-      "Backend API for running automated healthcare compliance and eligibility status checks, serving as the data backbone for the Adhere platform.",
-    tags: ["Python", "FastAPI", "Playwright", "API Design"],
-    isPrivate: true,
-  },
-  {
-    name: "AiDGENT Platform",
-    href: null,
-    description:
-      "The core intelligent agent platform for Acceling Software. A Python-based project for automation, data extraction, and processing.",
-    tags: ["Python", "Machine Learning", "Automation", "Tcl"],
-    isPrivate: true,
-  },
-  {
-    name: "Adhere (Electron App)",
-    href: null,
-    description:
-      "A cross-platform desktop application for healthcare compliance, built with Electron and featuring robust data handling and a rich user interface.",
-    tags: ["JavaScript", "Electron", "CSS", "HTML", "Desktop App"],
-    isPrivate: true,
-  },
-  {
-    name: "PrivatePayLTSS",
-    href: null,
-    description:
-      "A full-stack web portal for Absolute Caregivers' private pay clients, featuring user auth and Stripe payment integration.",
-    tags: ["Vue.js", "Vite", "Firebase", "Stripe"],
-    isPrivate: true,
-  },
-  {
-    name: "AutoSyncPro-Electron",
-    href: null,
-    description:
-      "A professional data synchronization desktop application built with Electron, featuring a complex JavaScript frontend for syncing data.",
-    tags: ["JavaScript", "Electron", "Node.js", "CSS"],
-    isPrivate: true,
-  },
-  {
-    name: "serverless_api_router",
-    href: null,
-    description:
-      "A Next.js project demonstrating a serverless API architecture connected to a Neon serverless Postgres database for scalable performance.",
-    tags: ["Next.js", "Serverless", "PostgreSQL", "Prisma"],
-    isPrivate: true,
-  },
-  {
-    name: "Visit-Note-Generation",
-    href: null,
-    description:
-      "A Python-based system to automate the generation of visit notes from raw data, using data processing and templating.",
-    tags: ["Python", "Data Processing", "Automation", "PDF"],
-    isPrivate: true,
-  },
-  {
-    name: "Pokemon Card Analyzer",
-    href: "https://github.com/Setheryd/pokemon-card-analyzer",
-    description:
-      "A personal project that uses multiple APIs, including OCR with Tesseract.js, to identify, evaluate, and value Pokémon cards from an image.",
-    tags: ["JavaScript", "Node.js", "Tesseract.js", "Axios"],
-    isPrivate: false,
-  },
-  {
-    name: "Acceling-Software WebApp",
-    href: null,
-    description:
-      "The primary web application for Acceling Software, developed to deliver a wide range of business solutions using modern web technologies.",
-    tags: ["JavaScript", "CSS", "HTML", "Full-Stack"],
-    isPrivate: true,
+    title: "Hybrid operations",
+    detail: "Sentinel, Pilot, AccelingPC, and a DigitalOcean droplet stay reachable over Tailscale. The on-prem worker runs the scheduled fleet.",
   },
 ];
 
+export const illustrativeWalkthrough = {
+  label: "Illustrative walkthrough",
+  note: "This walkthrough follows the cron-fleet silent-run control. It is a teaching sequence, not live telemetry and not a measured SLO.",
+  steps: [
+    { title: "Detect", detail: "A scheduled sync exits 0, but the summary line reports errors. Silent-run detection marks the run failed." },
+    { title: "Triage", detail: "The ops view shows the job, the exit promotion, and whether the API is still serving staff reads." },
+    { title: "Mitigate", detail: "The supervisor restarts within its policy. Repeated failure alerts by chat and email." },
+    { title: "Review", detail: "The useful record is what the job logged, what the gate caught, and what the next run should check." },
+  ],
+};
+
+export const fitMatrix = [
+  { requirement: "Linux", evidence: "Containers, scheduled jobs, and Linux hosts in the hybrid lab.", status: "In practice" },
+  { requirement: "Networking", evidence: "Tailscale mesh across on-prem machines and the cloud droplet.", status: "In practice" },
+  { requirement: "Automation", evidence: "Cron supervisor, watchdog, and gated operational jobs.", status: "In practice" },
+  { requirement: "Observability", evidence: "Request metrics, percentile views, job history, and OpenTelemetry.", status: "In practice" },
+  { requirement: "Databases", evidence: "PostgreSQL with per-database Alembic chains and a migration runner.", status: "In practice" },
+  { requirement: "CI/CD", evidence: "GitHub Actions with OIDC to Azure, staging and production environments.", status: "In practice" },
+  { requirement: "On-call habits", evidence: "Alerts, written cutover and rollback paths, and fail-closed gates.", status: "In practice" },
+  { requirement: "Python", evidence: "APIs, ETL, and automation in Python.", status: "In practice" },
+  { requirement: "Kubernetes", evidence: "Actively building. Not yet claimed as production experience.", status: "Actively building" },
+  { requirement: "Terraform", evidence: "Actively building. Not yet claimed as production experience.", status: "Actively building" },
+];
+
+export const homeLab = {
+  heading: "Home lab",
+  summary:
+    "Sentinel is the always-on home server. Pilot is the main workstation. AccelingPC is the always-on on-prem work server. A DigitalOcean droplet runs cloud pollers. Tailscale connects them. The names are friendly labels only.",
+  nodes: [
+    { id: "sentinel", name: "Sentinel", role: "Always-on home server", detail: "Linux and Windows host for Postgres, local services, and scheduled jobs.", asset: "/assets/models/server-rack.glb" },
+    { id: "pilot", name: "Pilot", role: "Main workstation", detail: "Primary workstation for day-to-day engineering.", asset: "/assets/models/desktop-tower.glb" },
+    { id: "accelingpc", name: "AccelingPC", role: "On-prem work server", detail: "Always-on on-prem server for Acceling platform work.", asset: "/assets/models/monitor.glb" },
+    { id: "droplet", name: "Droplet", role: "Cloud pollers", detail: "DigitalOcean droplet for scheduled cloud jobs.", asset: "/assets/models/power-strip.glb" },
+  ],
+};
+
+export const autosync = {
+  heading: "Autosync and AutoSync-API",
+  lead: "Autosync is the multi-company operations dashboard. AutoSync-API is the FastAPI service and the data engineering layer behind it.",
+  frontend: [
+    "Next.js 15 and React 19 dashboard for Absolute Caregivers and Ability Home Health, with company routing and Microsoft Entra ID sign-in.",
+    "181 pages, 1,086 components, and 59 server API routes, including a server-side proxy that keeps the gateway key off the browser.",
+    "TanStack Query, tables, and virtualized lists, with 632 frontend test files.",
+    "Moved from Azure Static Web Apps to Azure Container Apps after platform packaging limits blocked staging deploys.",
+  ],
+  api: [
+    "FastAPI, SQLAlchemy 2, and Alembic: 1,465 routes, 564 mapped tables, and 386 migrations across three PostgreSQL databases.",
+    "Dedicated REST routes are replacing generic SQL-shaped query and write endpoints. Writes move before reads.",
+    "Redis L2 cache on a private endpoint, with fail-open behavior back to the in-process cache and the database.",
+    "Request metrics, percentile views, cache hit headers, Log Analytics, OpenTelemetry, and 1,404 backend test files.",
+  ],
+  credit:
+    "This is director-led team delivery. Where a teammate committed the base, the credit is that I directed the team that built it. My own commits across the platform repos are 3,500+.",
+};
+
+export const rigPlatform = {
+  company: "Riley Investment Group LLC",
+  role: "CEO, side venture",
+  summary:
+    "A side venture alongside the engineering career. Riley Investment Group is a hardware and infrastructure business. The systems behind it are reliability work: pollers, a Postgres warehouse, market-data sync, a publish guard, and gated automation.",
+  systems: [
+    { name: "Distributor pollers", detail: "Price and availability checks with alerts. Purchasing stays in dry-run by default." },
+    { name: "Postgres warehouse", detail: "Operational schema and Alembic migrations for sync state." },
+    { name: "Market-data sync", detail: "Quota-aware sync that lands results in the warehouse." },
+    { name: "Publish guard", detail: "Fail-closed policy check that refuses an unsafe listing and records the refusal." },
+  ],
+};
+
 export const skills = [
-  {
-    category: "Platform & Reliability",
-    items: [
-      "Linux",
-      "Docker",
-      "GitHub Actions CI",
-      "DigitalOcean",
-      "Azure (Container Apps, Data Factory)",
-      "Tailscale",
-      "Observability",
-      "Cron / scheduled jobs",
-      "Bash Scripting",
-      "Oracle Cloud (OCI)",
-      "Git",
-    ],
-  },
-  {
-    category: "Data Engineering & Warehousing",
-    items: [
-      "Python (Pandas, PySpark)",
-      "SQL",
-      "PostgreSQL / Alembic",
-      "ETL / ELT",
-      "Oracle",
-      "Snowflake",
-      "Data Architecture",
-      "Data Modeling",
-      "Data Governance",
-    ],
-  },
-  {
-    category: "Backend & API Development",
-    items: [
-      "Flask",
-      "FastAPI",
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "Webhooks",
-      "Nginx",
-      "API Design & Security",
-      "Microservices",
-    ],
-  },
-  {
-    category: "AI & Machine Learning",
-    items: [
-      "Google Gemini API",
-      "Natural Language Processing (NLP)",
-      "Predictive Modeling",
-      "Scikit-learn",
-      "Jupyter Notebooks",
-      "LangChain",
-    ],
-  },
-  {
-    category: "Frontend & Visualization",
-    items: [
-      "Next.js",
-      "Vue.js",
-      "React",
-      "JavaScript/TypeScript",
-      "Electron",
-      "Tableau",
-      "Power BI",
-      "Metabase",
-      "DAX",
-    ],
-  },
-  {
-    category: "Currently learning",
-    items: ["Kubernetes (learning)", "Terraform (learning)"],
-  },
+  { category: "Cloud and delivery", items: ["Azure Container Apps", "API Management", "Docker", "GitHub Actions", "OIDC", "Linux", "Tailscale", "DigitalOcean", "Oracle Cloud"] },
+  { category: "Data", items: ["Python", "SQL", "PostgreSQL", "Alembic", "SQLAlchemy", "ETL / ELT", "Oracle", "Snowflake", "Pandas"] },
+  { category: "APIs and apps", items: ["FastAPI", "Flask", "Next.js", "React", "Node.js", "REST", "Webhooks"] },
+  { category: "AI", items: ["Gemini Flash-Lite", "Vertex AI", "Document link suggestions", "Human review", "Agent playbooks", "Secure prompt logging"] },
+  { category: "Currently building", items: ["Kubernetes", "Terraform"] },
 ];
 
 export const experience = [
   {
-    title: "CEO & Founder",
-    company: "Riley Investment Group LLC",
-    duration: "Feb 2026 – Present",
-    details: [
-      "Founded and operate an Indianapolis computer-hardware reseller selling through an eBay store and a direct storefront.",
-      "Stock and sell SSDs from owned inventory, and fulfill additional catalog through distributor dropship from TD SYNNEX and D&H.",
-      "Source and sell high-end GPUs and servers, and run the catalog, checkout, and operations systems behind the business.",
-    ],
-  },
-  {
     title: "Director of Data Engineering & AI Solutions",
     company: "Acceling Software LLC",
-    duration: "July 2024 - Present",
+    duration: "July 2024 – Present",
     details: [
-      "Spearheaded a multi-disciplinary engineering team to architect and deploy end-to-end data solutions, transforming raw data into monetizable API products.",
-      "Engineered a cloud data platform on Azure and OCI that successfully supported a 400% user base increase without performance degradation.",
-      "Delivered a 400% revenue uplift by launching a new API-first data product, managing the entire lifecycle from data ingestion to monetization.",
-      "Automated over 90% of manual data processing by deploying a fleet of resilient Playwright scrapers and ETL jobs.",
-    ],
-  },
-  {
-    title: "GPU & Server Hardware",
-    company: "Megagrid",
-    duration: null,
-    details: [
-      "GPU and server hardware business focused on high-end compute hardware.",
+      "Direct the Autosync platform: dashboard, API, data layer, automation fleet, and AI document pipelines.",
+      "LinkedIn also lists the earlier title Sr. Data Analyst & Full-Stack Developer for this company.",
     ],
   },
   {
@@ -245,28 +183,56 @@ export const experience = [
     company: "Absolute Caregivers, LLC",
     duration: "Mar 2022 – Present",
     details: [
-      "Architected and executed a complete overhaul of the patient intake and data management infrastructure, enabling a 400% increase in patient base capacity.",
-      "Championed the company's innovation strategy, deploying new technologies like predictive analytics and process automation tools.",
-      "Led quarterly, company-wide business intelligence presentations, translating complex performance metrics into actionable insights for executive leadership.",
-      "Developed and governed the enterprise data strategy, establishing KPIs and data governance policies.",
+      "Led the intake and data-management overhaul and the company's technology agenda.",
+      "Set KPIs, data governance, and the reporting used for operational decisions.",
     ],
   },
   {
     title: "Lead Data Analyst",
     company: "Ability Home Health LLC",
     duration: "Mar 2022 – Present",
-    details: [
-      "Analyzed large-scale healthcare datasets to optimize business operations, contributing to a 15% increase in operational efficiency.",
-      "Developed and maintained Tableau dashboards for executive reporting on key healthcare metrics.",
-    ],
+    details: ["Organized healthcare datasets and reported findings for management decisions."],
   },
   {
-    title: "Data Integrity & Project Coordination",
+    title: "Data Integrity Analyst",
     company: "Custom Concrete",
-    duration: "Mar 2020 – Mar 2022",
-    details: [
-      "Managed construction projects valued at up to $15M, leveraging MS Project to track timelines, analyze costs, and improve estimate accuracy.",
-      "Analyzed cross-departmental datasets (Sales, Finance) to identify performance trends and provide data-driven recommendations.",
-    ],
+    duration: "Nov 2021 – Mar 2022",
+    details: ["Analyzed sales, marketing, and finance data and presented findings to executive management."],
   },
+  {
+    title: "Residential Project Coordinator",
+    company: "Custom Concrete",
+    duration: "Mar 2020 – Nov 2021",
+    details: ["Coordinated single-home construction projects and tracked schedule, cost, and delivery."],
+  },
+  {
+    title: "CEO",
+    company: "Riley Investment Group LLC",
+    duration: "Side venture",
+    details: ["Hardware and infrastructure side venture, kept separate from the engineering career."],
+  },
+];
+
+export const education = {
+  school: "Indiana University Indianapolis",
+  degree: "Bachelor of Science, Kinesiology and Exercise Science",
+  years: "2013 – 2018",
+};
+
+export const certifications = [
+  "DP-203: Data Engineering on Microsoft Azure",
+  "IBM Data Science Professional Certificate",
+  "Google Data Analytics Professional Certificate",
+];
+
+export const modelCredits = [
+  { name: "computer_desktop_tower_a01", author: "NVIDIA SimReady Assets", license: "CC BY 4.0", source: "https://huggingface.co/datasets/nvidia/simready-assets" },
+  { name: "computer_monitor_office_a01", author: "NVIDIA SimReady Assets", license: "CC BY 4.0", source: "https://huggingface.co/datasets/nvidia/simready-assets" },
+  { name: "computer_keyboard_a01", author: "NVIDIA SimReady Assets", license: "CC BY 4.0", source: "https://huggingface.co/datasets/nvidia/simready-assets" },
+  { name: "computer_mouse_office_b01", author: "NVIDIA SimReady Assets", license: "CC BY 4.0", source: "https://huggingface.co/datasets/nvidia/simready-assets" },
+  { name: "electrical_cable_a01", author: "NVIDIA SimReady Assets", license: "CC BY 4.0", source: "https://huggingface.co/datasets/nvidia/simready-assets" },
+  { name: "equipment_powerStrip_portable_c01", author: "NVIDIA SimReady Assets", license: "CC BY 4.0", source: "https://huggingface.co/datasets/nvidia/simready-assets" },
+  { name: "Server Rack", author: "vinish.dev", license: "CC BY 4.0", source: "https://vinish.dev/free-3d-models/server-room" },
+  { name: "Graphics Card and CPU", author: "Mint", license: "CC0 1.0", source: "https://mint.gg" },
+  { name: "Circuit Board", author: "Benny Weimer, Poly Haven", license: "CC0 1.0", source: "https://polyhaven.com" },
 ];

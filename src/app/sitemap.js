@@ -1,12 +1,5 @@
-import { site } from './data';
+import { site } from "./data";
 
 export default function sitemap() {
-  return [
-    {
-      url: site.url,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-  ];
+  return [{ url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
 }
