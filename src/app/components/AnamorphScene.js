@@ -7,9 +7,9 @@ const TARGET_Y = 0.12;
 const TARGET_Z = 7.4;
 const FOV = 36;
 
-function sampleGlyphs(limit) {
+function sampleText(text, limit, width) {
   const canvas = document.createElement("canvas");
-  canvas.width = 1400;
+  canvas.width = width;
   canvas.height = 320;
   const ctx = canvas.getContext("2d");
   ctx.fillStyle = "#000";
@@ -18,7 +18,7 @@ function sampleGlyphs(limit) {
   ctx.font = "700 168px Arial, sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText("SETH RILEY", canvas.width / 2, canvas.height / 2);
+  ctx.fillText(text, canvas.width / 2, canvas.height / 2);
   const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   const hits = [];
   for (let y = 0; y < canvas.height; y += 2) {
@@ -30,7 +30,20 @@ function sampleGlyphs(limit) {
   const points = hits.filter((_, index) => index % step === 0).slice(0, limit);
   const xs = points.map((point) => point[0]);
   const ys = points.map((point) => point[1]);
-  return { points, minX: Math.min(...xs), maxX: Math.max(...xs), minY: Math.min(...ys), maxY: Math.max(...ys) };
+  return {
+    text,
+    points,
+    minX: Math.min(...xs),
+    maxX: Math.max(...xs),
+    minY: Math.min(...ys),
+    maxY: Math.max(...ys),
+  };
+}
+
+function sampleGlyphs(limit, stacked) {
+  if (!stacked) return [sampleText("SETH RILEY", limit, 1400)];
+  const sethLimit = Math.round(limit * (4 / 9));
+  return [sampleText("SETH", sethLimit, 900), sampleText("RILEY", limit - sethLimit, 900)];
 }
 
 function easeOrbit(progress) {
@@ -111,21 +124,30 @@ export default function AnamorphScene({ progressRef, onAlign }) {
       scene.add(rim);
 
       const resize = () => {
-        const nextW = mount.clientWidth || 960;
-        const nextH = mount.clientHeight || 560;
-        camera.aspect = nextW / Math.max(nextH, 1);
+        const nextW = mount.clientWidth;
+        const nextH = mount.clientHeight;
+        if (nextW < 2 || nextH < 2) return false;
+        camera.aspect = nextW / nextH;
         camera.updateProjectionMatrix();
-        renderer.setSize(nextW, nextH);
+        renderer.setSize(nextW, nextH, false);
+        canvas.style.width = "100%";
+        canvas.style.height = "100%";
+        return true;
       };
-      resize();
+      if (!resize()) {
+        await new Promise((resolve) => {
+          const wait = () => {
+            if (disposed || resize()) resolve();
+            else requestAnimationFrame(wait);
+          };
+          wait();
+        });
+      }
+      if (disposed) return;
 
-      const sampled = sampleGlyphs(isCoarsePointer() ? 640 : window.innerWidth < 1100 ? 1100 : 1500);
-      const samples = sampled.points;
-      const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * TARGET_Z;
-      const nameWidth = visibleHeight * camera.aspect * 0.7;
-      const inkW = Math.max(sampled.maxX - sampled.minX, 1);
-      const inkH = Math.max(sampled.maxY - sampled.minY, 1);
-      const nameHeight = nameWidth * (inkH / inkW);
+      let stacked = camera.aspect < 1;
+      let lines = [];
+      let groups = [];
 
       const geometries = [
         new THREE.BoxGeometry(1, 0.28, 1),
@@ -156,39 +178,86 @@ export default function AnamorphScene({ progressRef, onAlign }) {
         });
       });
 
-      const groups = geometries.map((geometry, kind) => {
-        const chosen = samples.filter((_, index) => index % 5 === kind);
-        const mesh = new THREE.InstancedMesh(geometry, materials[kind], Math.max(chosen.length, 1));
-        mesh.count = chosen.length;
-        return { mesh, chosen, kind };
-      });
-
       const dummy = new THREE.Object3D();
       const raycaster = new THREE.Raycaster();
       const ndc = new THREE.Vector2();
-      groups.forEach((group) => {
-        group.chosen.forEach((sample, index) => {
-          const x = ((sample[0] - sampled.minX) / inkW - 0.5) * nameWidth;
-          const y = (0.5 - (sample[1] - sampled.minY) / inkH) * nameHeight;
-          const projected = new THREE.Vector3(x, y, 0).project(camera);
-          ndc.set(projected.x, projected.y);
-          raycaster.setFromCamera(ndc, camera);
-          const depth = 2.3 + ((index * 47 + group.kind * 13) % 100) / 100 * 4.4;
-          const position = raycaster.ray.origin.clone().add(raycaster.ray.direction.clone().multiplyScalar(depth));
-          dummy.position.copy(position);
-          dummy.lookAt(targetPos);
-          dummy.rotateZ(((index * 17) % 8) * 0.03);
-          const pixel = nameWidth / Math.max(samples.length ** 0.5, 1);
-          dummy.scale.setScalar(Math.max(pixel * 0.48, 0.012) * (depth / TARGET_Z));
-          dummy.updateMatrix();
-          group.mesh.setMatrixAt(index, dummy.matrix);
+      const placeFragments = () => {
+        camera.position.copy(targetPos);
+        camera.lookAt(lookAt);
+        camera.updateMatrixWorld(true);
+        const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * TARGET_Z;
+        const viewWidth = visibleHeight * camera.aspect;
+        const fill = stacked ? 0.85 : 0.7;
+        const metrics = lines.map((line) => {
+          const inkW = Math.max(line.maxX - line.minX, 1);
+          const inkH = Math.max(line.maxY - line.minY, 1);
+          const width = viewWidth * fill;
+          const height = width * (inkH / inkW);
+          return { inkW, inkH, width, height };
         });
-        group.mesh.instanceMatrix.needsUpdate = true;
-        scene.add(group.mesh);
-      });
+        const gap = stacked ? Math.max(metrics[0].height, metrics[1].height) * 0.28 : 0;
+        const stackHeight = stacked ? metrics[0].height + metrics[1].height + gap : metrics[0].height;
+        groups.forEach((group) => {
+          group.chosen.forEach((item, index) => {
+            const lineIndex = lines.indexOf(item.line);
+            const metric = metrics[lineIndex];
+            const x = ((item.sample[0] - item.line.minX) / metric.inkW - 0.5) * metric.width;
+            const localY = (0.5 - (item.sample[1] - item.line.minY) / metric.inkH) * metric.height;
+            const y = stacked
+              ? (lineIndex === 0 ? stackHeight / 2 - metric.height / 2 : -stackHeight / 2 + metric.height / 2) + localY
+              : localY;
+            const projected = new THREE.Vector3(x, y, 0).project(camera);
+            ndc.set(projected.x, projected.y);
+            raycaster.setFromCamera(ndc, camera);
+            const depth = 2.3 + ((item.index * 47 + group.kind * 13) % 100) / 100 * 4.4;
+            const position = raycaster.ray.origin.clone().add(raycaster.ray.direction.clone().multiplyScalar(depth));
+            dummy.position.copy(position);
+            dummy.lookAt(targetPos);
+            dummy.rotateZ(((item.index * 17) % 8) * 0.03);
+            const pixel = metric.width / Math.max(item.line.points.length ** 0.5, 1);
+            dummy.scale.setScalar(Math.max(pixel * (stacked ? 0.78 : 0.48), 0.012) * (depth / TARGET_Z));
+            dummy.updateMatrix();
+            group.mesh.setMatrixAt(index, dummy.matrix);
+          });
+          group.mesh.instanceMatrix.needsUpdate = true;
+        });
+      };
+      const buildName = () => {
+        groups.forEach((group) => {
+          scene.remove(group.mesh);
+          group.mesh.dispose();
+        });
+        stacked = camera.aspect < 1;
+        const fragmentLimit = stacked
+          ? (isCoarsePointer() ? 1800 : 1600)
+          : (isCoarsePointer() ? 640 : window.innerWidth < 1100 ? 1100 : 1500);
+        lines = sampleGlyphs(fragmentLimit, stacked);
+        const placed = [];
+        lines.forEach((line) => {
+          line.points.forEach((sample, index) => {
+            placed.push({ sample, line, index });
+          });
+        });
+        groups = geometries.map((geometry, kind) => {
+          const chosen = placed.filter((_, index) => index % 5 === kind);
+          const mesh = new THREE.InstancedMesh(geometry, materials[kind], Math.max(chosen.length, 1));
+          mesh.count = chosen.length;
+          scene.add(mesh);
+          return { mesh, chosen, kind };
+        });
+        placeFragments();
+      };
+      buildName();
 
       let lastLook = document.documentElement.dataset.look;
-      window.addEventListener("resize", resize);
+      const onResize = () => {
+        if (!resize()) return;
+        if ((camera.aspect < 1) !== stacked) buildName();
+        else placeFragments();
+      };
+      window.addEventListener("resize", onResize);
+      const stageObserver = new ResizeObserver(onResize);
+      stageObserver.observe(mount);
       let visible = true;
       const visibility = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
@@ -236,7 +305,8 @@ export default function AnamorphScene({ progressRef, onAlign }) {
       };
       tick();
       cleanup = () => {
-        window.removeEventListener("resize", resize);
+        window.removeEventListener("resize", onResize);
+        stageObserver.disconnect();
         document.removeEventListener("visibilitychange", onHide);
         visibility.disconnect();
         canvas.removeEventListener("webglcontextlost", onLost);

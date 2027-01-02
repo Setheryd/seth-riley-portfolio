@@ -55,11 +55,13 @@ export default function AnamorphReveal() {
   return (
     <section ref={sectionRef} id="reveal" className="reveal-section" aria-labelledby="reveal-heading">
       <div className="reveal-sticky">
-        <p className="kicker">Perspective</p>
-        <h2 id="reveal-heading">One angle resolves the noise</h2>
-        <p className="lede">
-          Fragments stay at fixed positions. Scroll orbits the camera. At the midpoint they line up as SETH RILEY.
-        </p>
+        <div className="reveal-copy">
+          <p className="kicker">Perspective</p>
+          <h2 id="reveal-heading">One angle resolves the noise</h2>
+          <p className="lede">
+            Fragments stay at fixed positions. Scroll orbits the camera. At the midpoint they line up as SETH RILEY.
+          </p>
+        </div>
         <div className="scene-stage" data-reveal-progress={progress.toFixed(2)} data-reveal-state={aligned ? "aligned" : "scattered"} data-fx={mode}>
           {lite || !ready ? (
             <div className="scene-fallback">

@@ -296,6 +296,36 @@ th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(
   .cmd-trigger { white-space: nowrap; }
   .lab-canvas { min-height: 320px; }
 }
+.reveal-copy { margin-bottom: 0.8rem; }
+@media (max-aspect-ratio: 1/1) {
+  .reveal-section .reveal-sticky {
+    top: var(--nav-h);
+    padding: 0;
+    min-height: calc(100svh - var(--nav-h));
+    min-height: calc(100dvh - var(--nav-h));
+    position: sticky;
+  }
+  .reveal-section .scene-stage {
+    height: calc(100svh - var(--nav-h));
+    height: calc(100dvh - var(--nav-h));
+    border-radius: 0;
+  }
+  .reveal-section .reveal-copy {
+    position: absolute;
+    z-index: 2;
+    top: 0.8rem;
+    left: 1rem;
+    right: 1rem;
+    margin: 0;
+    pointer-events: none;
+  }
+  .reveal-section .scene-canvas,
+  .reveal-section .scene-canvas canvas {
+    width: 100%;
+    height: 100%;
+  }
+  .reveal-section .scene-hud { bottom: 4.6rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .look-flash.is-on, .look-flash-console.is-on { animation: none; }
 }
