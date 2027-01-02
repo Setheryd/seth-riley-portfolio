@@ -105,7 +105,7 @@ export const accelingCases = [
     kicker: "Security",
     title: "HIPAA-aligned controls",
     credit: "I directed the team that built the transient logs, access controls, and CI credential changes.",
-    body: "Transient logs keep operational metadata only: method, route, status, duration, and correlation identifiers. Request and response bodies are omitted, and prompt metrics keep aggregate counts rather than prompt text. Policy retains those transient logs for no more than 90 days. Application logs are kept for 30 days, and metric rows are reviewed quarterly against the same 90-day target. Sensitive identifiers are stored as ciphertext with a permission-gated reveal. CI moved from an expiring client secret to OIDC after that secret expired and broke deploys.",
+    body: "Transient logs keep operational metadata only: method, route, status, and duration. Request and response bodies are omitted, and prompt metrics keep aggregate counts rather than prompt text. Policy retains those transient logs for no more than 90 days. Application logs are kept for 30 days, and metric rows are reviewed quarterly against the same 90-day target. Sensitive identifiers are stored as ciphertext with a permission-gated reveal. CI moved from an expiring client secret to OIDC after that secret expired and broke deploys.",
   },
   {
     id: "ai",
