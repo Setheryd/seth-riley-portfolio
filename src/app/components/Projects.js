@@ -1,51 +1,69 @@
-import styles from '@/app/page.module.css';
+const FEATURED_COUNT = 6;
 
-const Projects = ({ projects }) => (
-  <section id="projects" className={`${styles.section} gradient-bg`} aria-labelledby="projects-heading">
-    <h2 id="projects-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Featured Projects
-    </h2>
-    <p className={`${styles.sectionSubtitle} fade-in-up`}>
-      Recent infrastructure, reliability, and data platform work, plus earlier product builds.
-      <em> Private repositories are listed without public links.</em>
-    </p>
-    <div className={styles.grid}>
-      {projects.map((project, index) => {
-        const isPublicLink = Boolean(project.href) && !project.isPrivate;
-        return (
-          <article
-            className={`${styles.card} magnetic-card project-card-glow project-svg-border project-pulse hover-lift fade-in-up`}
-            key={project.name}
-            style={{ animationDelay: `${index * 0.1}s` }}
-          >
-            <div className={styles.assetPlaceholder} aria-hidden="true"></div>
-            <div className={styles.cardContent}>
-              <div className={styles.cardHeader}>
-                <h3>
-                  {isPublicLink ? (
-                    <a href={project.href} target="_blank" rel="noopener noreferrer" className="text-glow">
-                      {project.name}
-                    </a>
-                  ) : (
-                    <span className="text-glow">{project.name}</span>
-                  )}
-                </h3>
-                {project.isPrivate && <span className={styles.privateBadge}>Private</span>}
-              </div>
-              <p>{project.description}</p>
-              <div className={styles.tags}>
-                {project.tags.map((tag) => (
-                  <span key={tag} className="animated-svg project-tag-glow project-tag-sparkle">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-  </section>
-);
+function ProjectCard({ project }) {
+  const isPublicLink = Boolean(project.href) && !project.isPrivate;
 
-export default Projects;
+  return (
+    <article className="card project-card">
+      <div className="card-top">
+        <h3>
+          {isPublicLink ? (
+            <a href={project.href} target="_blank" rel="noopener noreferrer">
+              {project.name}
+            </a>
+          ) : (
+            project.name
+          )}
+        </h3>
+        {project.isPrivate ? <span className="badge">Private</span> : <span className="badge badge-ok">Public</span>}
+      </div>
+      <p>{project.description}</p>
+      <div className="tags">
+        {project.tags.map((tag) => (
+          <span key={tag} className="tag">
+            {tag}
+          </span>
+        ))}
+      </div>
+      {isPublicLink ? (
+        <a className="card-link" href={project.href} target="_blank" rel="noopener noreferrer">
+          Open project →
+        </a>
+      ) : (
+        <span className="card-note">Private repository</span>
+      )}
+    </article>
+  );
+}
+
+export default function Projects({ projects }) {
+  const featured = projects.slice(0, FEATURED_COUNT);
+  const earlier = projects.slice(FEATURED_COUNT);
+
+  return (
+    <section id="projects" className="section" aria-labelledby="projects-heading">
+      <div className="section-head">
+        <div>
+          <p className="kicker mono">Selected work</p>
+          <h2 id="projects-heading">Projects</h2>
+        </div>
+      </div>
+      <p className="section-lead">
+        Recent infrastructure, reliability, and data platform work, plus earlier product builds.
+        Private repositories are listed without public links.
+      </p>
+      <div className="bento">
+        {featured.map((project) => (
+          <ProjectCard key={project.name} project={project} />
+        ))}
+      </div>
+      {earlier.length > 0 ? (
+        <div className="project-grid">
+          {earlier.map((project) => (
+            <ProjectCard key={project.name} project={project} />
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}

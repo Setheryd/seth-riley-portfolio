@@ -1,33 +1,56 @@
-import styles from '@/app/page.module.css';
+export default function Skills({ skills }) {
+  const max = Math.max(...skills.map((group) => group.items.length), 1);
 
-const Skills = ({ skills }) => (
-  <section id="skills" className={`${styles.section} gradient-bg`} aria-labelledby="skills-heading">
-    <h2 id="skills-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Core Technologies & Stack
-    </h2>
-    <div className={styles.skillsContainer}>
-      {skills.map((skillGroup, categoryIndex) => (
-        <div
-          className={`${styles.skillCategory} fade-in-up`}
-          key={skillGroup.category}
-          style={{ animationDelay: `${categoryIndex * 0.2}s` }}
-        >
-          <h3 className="text-glow">{skillGroup.category}</h3>
-          <div className={styles.skillItems}>
-            {skillGroup.items.map((item, skillIndex) => (
-              <span
-                key={item}
-                className={`${styles.skillItem} animated-svg hover-lift subtle-glow`}
-                style={{ animationDelay: `${categoryIndex * 0.2 + skillIndex * 0.05}s` }}
-              >
-                {item}
-              </span>
+  return (
+    <section id="skills" className="section" aria-labelledby="skills-heading">
+      <div className="section-head">
+        <div>
+          <p className="kicker mono">Inventory</p>
+          <h2 id="skills-heading">Stack</h2>
+        </div>
+      </div>
+      <p className="section-lead">
+        Tools and practices listed on this site. The chart counts listed items in each category; it is
+        not a proficiency score.
+      </p>
+      <div className="skill-layout">
+        <div className="skill-groups">
+          {skills.map((group) => (
+            <article className="card" key={group.category}>
+              <h3>{group.category}</h3>
+              <div className="tags">
+                {group.items.map((item) => (
+                  <span key={item} className="tag">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+        <aside className="card" aria-labelledby="skill-chart-heading">
+          <h3 id="skill-chart-heading">Listed skills by category</h3>
+          <p className="section-lead" style={{ marginTop: 8 }}>
+            Count of items currently listed. Kubernetes and Terraform remain marked as learning.
+          </p>
+          <div className="bars">
+            {skills.map((group) => (
+              <div className="bar-row" key={group.category}>
+                <div className="bar-meta">
+                  <span>{group.category}</span>
+                  <span className="mono">{group.items.length}</span>
+                </div>
+                <div className="bar-track">
+                  <div
+                    className="bar-fill"
+                    style={{ width: `${(group.items.length / max) * 100}%` }}
+                  />
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      ))}
-    </div>
-  </section>
-);
-
-export default Skills;
+        </aside>
+      </div>
+    </section>
+  );
+}

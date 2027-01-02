@@ -1,39 +1,30 @@
-import styles from '@/app/page.module.css';
-
-const Experience = ({ experience }) => (
-  <section id="experience" className={`${styles.section} gradient-bg`} aria-labelledby="experience-heading">
-    <h2 id="experience-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Professional Experience
-    </h2>
-    <div className={styles.timeline}>
-      {experience.map((job, index) => (
-        <article
-          className={`${styles.timelineItem} fade-in-up timeline-dot-gradient`}
-          key={`${job.company}-${job.title}`}
-          style={{ animationDelay: `${index * 0.3}s` }}
-        >
-          <h3 className="text-glow">{job.title}</h3>
-          <p>
-            <strong>{job.company}</strong>
-          </p>
-          {job.duration ? (
-            <p>
-              <em>{job.duration}</em>
-            </p>
-          ) : null}
-          {job.details && (
-            <ul>
-              {job.details.map((detail) => (
-                <li key={detail} className="animated-svg">
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
-      ))}
-    </div>
-  </section>
-);
-
-export default Experience;
+export default function Experience({ experience }) {
+  return (
+    <section id="experience" className="section" aria-labelledby="experience-heading">
+      <div className="section-head">
+        <div>
+          <p className="kicker mono">Timeline</p>
+          <h2 id="experience-heading">Experience</h2>
+        </div>
+      </div>
+      <div className="timeline">
+        {experience.map((job) => (
+          <article className="card job" key={`${job.company}-${job.title}`}>
+            <p className="job-date">{job.duration || '—'}</p>
+            <div>
+              <h3>{job.title}</h3>
+              <p className="company">{job.company}</p>
+              {job.details ? (
+                <ul>
+                  {job.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
