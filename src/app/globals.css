@@ -81,7 +81,13 @@ button, input { font: inherit; }
   padding: 0 1.25rem; border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(14px);
 }
-.brand { color: var(--fg); text-decoration: none; font-weight: 700; font-family: var(--font-display); }
+.brand { color: var(--fg); text-decoration: none; font-weight: 700; font-family: var(--font-display); display: inline-flex; align-items: center; gap: 0.45rem; }
+.brand img { width: 28px; height: 28px; border-radius: 7px; }
+.share-toast { font-size: 0.85rem; color: var(--muted); }
+.email-plain { color: var(--fg); text-decoration: none; }
+.print-qr { display: none; }
+.status-page { padding-top: 4rem; }
+.look-copy { border: 0; background: transparent; color: var(--muted); font-size: 0.72rem; cursor: pointer; padding: 0.2rem 0.4rem; }
 .site-nav nav { display: flex; gap: 0.9rem; flex-wrap: wrap; }
 .site-nav nav a { color: var(--muted); text-decoration: none; font-size: 0.92rem; }
 
@@ -150,7 +156,8 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 0.8rem; }
 .arch-node span { display: block; color: var(--muted); font-size: 0.78rem; }
 .arch-node.is-lit { border-color: var(--accent); }
 .arch-node.is-active { background: color-mix(in srgb, var(--accent) 16%, var(--bg-elev)); }
-.arch-node.is-dim { opacity: 0.38; }
+.arch-node.is-dim { opacity: 1; color: var(--muted); }
+.arch-node.is-dim strong, .arch-node.is-dim span { color: var(--muted); }
 
 .table-wrap { overflow-x: auto; margin-top: 1rem; }
 table { width: 100%; border-collapse: collapse; }
@@ -240,6 +247,7 @@ th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(
 .look-switch-hero { position: relative; right: auto; bottom: auto; margin-top: 1rem; width: fit-content; }
 .look-switch-hero .look-switch-tip { position: static; opacity: 1; transform: none; display: block; margin: 0 0.4rem 0 0.2rem; background: transparent; border: 0; padding: 0; }
 .commit-stats { margin-top: 1rem; width: min(100%, 420px); }
+.commit-headline { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
 .commit-value { font-size: 1.8rem; font-family: var(--font-display); }
 .heatmap { display: grid; grid-template-columns: repeat(26, minmax(0, 1fr)); gap: 3px; margin-top: 0.7rem; }
 .heatmap span { aspect-ratio: 1; border-radius: 2px; background: var(--bg); }
@@ -328,4 +336,13 @@ th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(
 }
 @media (prefers-reduced-motion: reduce) {
   .look-flash.is-on, .look-flash-console.is-on { animation: none; }
+}
+@media print {
+  .site-nav, .console-topbar, .console-sidebar, .look-switch, .theme-backdrop, .look-flash, .skip-link, .scene-stage, .reveal-section, .rack-section, .share-toast, .cmd-trigger, .menu-btn { display: none !important; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .section, .hero, .site-footer { width: 100%; box-shadow: none; }
+  .card, .scene-stage { box-shadow: none; border-color: #ccc; }
+  a { color: #111; }
+  .print-qr { display: block; margin-top: 1rem; }
+  .hero { break-inside: avoid; }
 }

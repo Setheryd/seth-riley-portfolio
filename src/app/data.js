@@ -3,10 +3,14 @@
 export const site = {
   name: "Seth Riley",
   title: "Director of Data Engineering & AI Solutions",
-  url: "https://www.seth-riley.com",
+  url: "https://seth-riley.com",
   linkedin: "https://www.linkedin.com/in/seth-riley/",
+  github: "https://github.com/Setheryd",
   email: "seth.riley@comcast.net",
   resumePath: "/resume.pdf",
+  resumeDownload: "Seth-Riley-Resume.pdf",
+  description:
+    "Seth Riley is Director of Data Engineering & AI Solutions. He builds reliable data platforms and is open to SRE and platform roles in Austin or Bastrop.",
   location: "Zionsville, Indiana",
   seeking: "Seeking SRE and platform infrastructure work. Open to relocation to Austin or Bastrop, Texas.",
   summary:
@@ -38,6 +42,14 @@ export const mission = {
     "I want that same ownership on platform infrastructure: reliable systems, with gates, alerts, and recovery paths that still work when people depend on them.",
   ],
 };
+
+export const commitStats = [
+  { value: "5,000+", label: "commits all-time" },
+  { value: "2,100+", label: "commits in 2026" },
+];
+
+export const commitFootnote =
+  "Floors from GitHub commit search for Setheryd, default branches only.";
 
 export const proof = [
   { value: "1,465", label: "API routes across 213 endpoint modules" },
