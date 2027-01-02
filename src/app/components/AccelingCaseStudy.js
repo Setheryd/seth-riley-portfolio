@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { accelingPlatform, impact } from '@/app/data';
+import { accelingCareer, accelingInventory, accelingPlatform, accelingProof, accelingStudies, impact } from '@/app/data';
+import AccelingArchitecture from './AccelingArchitecture';
 import usePrefersReducedMotion from '@/app/hooks/usePrefersReducedMotion';
 
 const WIDTH = 900;
@@ -43,6 +44,67 @@ export default function AccelingCaseStudy() {
         ))}
       </div>
       <p className="muted impact-note">Figures as stated on Seth Riley’s LinkedIn profile.</p>
+
+      <div className="proof-strip">
+        {accelingProof.map((item) => (
+          <article className="panel proof-card" key={item.label}>
+            <p className="metric-title">{item.value}</p>
+            <p className="kicker">{item.label}</p>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <AccelingArchitecture />
+
+      <div className="inventory-strip">
+        {accelingInventory.map((item) => (
+          <p key={item.label}>
+            <strong>{item.label}.</strong> {item.value}
+          </p>
+        ))}
+      </div>
+
+      <div className="study-list">
+        {accelingStudies.map((study) => (
+          <article className="panel study-card" key={study.id} id={`study-${study.id}`}>
+            <p className="kicker">{study.credit}</p>
+            <h3>{study.title}</h3>
+            <p><strong>Problem.</strong> {study.problem}</p>
+            <p><strong>Constraints.</strong> {study.constraints}</p>
+            <p><strong>What was done.</strong> {study.action}</p>
+            <p><strong>Outcome.</strong> {study.outcome}</p>
+            <p><strong>Why it matters for SRE.</strong> {study.sre}</p>
+            {study.timeline ? (
+              <ol className="study-timeline">
+                {study.timeline.map((item) => (
+                  <li key={item.when}>
+                    <strong>{item.when}.</strong> {item.what}
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {study.rollback ? <p><strong>Rollback.</strong> {study.rollback}</p> : null}
+            <div className="chips">
+              {study.stack.map((tag) => (
+                <span className="chip" key={tag}>{tag}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="panel study-card">
+        <p className="kicker">Commit history</p>
+        <h3>Platform timeline</h3>
+        <ol className="study-timeline">
+          {accelingCareer.map((item) => (
+            <li key={item.when}>
+              <strong>{item.when}.</strong> {item.what}
+            </li>
+          ))}
+        </ol>
+      </div>
 
       <div className="acceling-layout">
         <div className="panel topology-wrap acceling-map">
