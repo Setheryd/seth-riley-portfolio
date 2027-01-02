@@ -1,35 +1,60 @@
-'use client';
-
-import { useEffect } from 'react';
-import styles from './page.module.css';
 import Hero from './components/Hero';
+import Mission from './components/Mission';
+import HomeLab from './components/HomeLab';
+import AnamorphReveal from './components/AnamorphReveal';
+import SrePractice from './components/SrePractice';
+import FitMatrix from './components/FitMatrix';
+import AccelingPlatform from './components/AccelingPlatform';
+import RigPlatform from './components/RigPlatform';
+import PersonalRepos from './components/PersonalRepos';
 import Projects from './components/Projects';
+import DemoLab from './components/DemoLab';
 import Skills from './components/Skills';
 import Websites from './components/Websites';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
-import { projects, skills, experience } from './data';
+import {
+  projects,
+  skills,
+  experience,
+  websites,
+  accelingPlatform,
+  rigPlatform,
+  personalRepos,
+  homeLab,
+  assetSlots,
+} from './data';
+import { hasPublicAsset } from './lib/publicAssets';
 
 export default function HomePage() {
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollProgress = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-      document.body.style.setProperty('--scroll-progress', scrollProgress);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  const assets = {
+    headshot: hasPublicAsset(assetSlots.headshot),
+    headshotAvif: hasPublicAsset(assetSlots.headshotAvif),
+    heroRender: hasPublicAsset(assetSlots.heroRender),
+    labLoop: hasPublicAsset(assetSlots.labLoop),
+    labPoster: hasPublicAsset(assetSlots.labPoster),
+  };
+  const labNodes = homeLab.nodes.map((node) => ({
+    ...node,
+    assetReady: hasPublicAsset(node.asset),
+  }));
 
   return (
-    <main id="main" className={styles.main}>
-      <Hero />
+    <main id="main" className="page">
+      <Hero assets={assets} />
+      <Mission />
+      <AnamorphReveal />
+      <HomeLab nodes={labNodes} assets={assets} />
+      <SrePractice />
+      <FitMatrix />
+      <AccelingPlatform platform={accelingPlatform} />
       <Projects projects={projects} />
+      <DemoLab />
       <Skills skills={skills} />
-      <Websites />
+      <Websites websites={websites} />
       <Experience experience={experience} />
+      <RigPlatform platform={rigPlatform} />
+      <PersonalRepos repos={personalRepos} />
       <Contact />
     </main>
   );

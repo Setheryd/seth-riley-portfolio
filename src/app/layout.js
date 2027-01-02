@@ -1,9 +1,27 @@
+import { Geist, Geist_Mono } from 'next/font/google';
+import Script from 'next/script';
 import './globals.css';
-import VisualEffectsInitializer from './components/VisualEffectsInitializer';
 import { site } from './data';
+import Nav from './components/Nav';
+import Footer from './components/Footer';
+import AmbientField from './components/AmbientField';
+import Spotlight from './components/Spotlight';
+import ScrollProgress from './components/ScrollProgress';
+
+const geistSans = Geist({
+  subsets: ['latin'],
+  variable: '--font-geist-sans',
+  display: 'swap',
+});
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+});
 
 const description =
-  'Seth Riley is a data and platform engineer focused on site reliability, infrastructure, and production data systems. Open to relocation to Austin, TX.';
+  'Seth Riley is a data and platform engineer focused on site reliability and platform infrastructure. Seeking SRE, Platform Infrastructure, Austin/Bastrop TX, open to relocation.';
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -59,15 +77,29 @@ export const metadata = {
   },
 };
 
+const themeBoot = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      data-theme="light"
+      suppressHydrationWarning
+    >
+      <body className={geistSans.className} suppressHydrationWarning>
+        <Script id="theme-boot" strategy="beforeInteractive">
+          {themeBoot}
+        </Script>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <AmbientField />
+        <Spotlight />
+        <ScrollProgress />
+        <Nav />
         {children}
-        <VisualEffectsInitializer />
+        <Footer />
       </body>
     </html>
   );

@@ -1,39 +1,31 @@
-import styles from '@/app/page.module.css';
 import { site } from '@/app/data';
 
-const Contact = () => (
-  <section id="contact" className={`${styles.section} gradient-bg`} aria-labelledby="contact-heading">
-    <h2 id="contact-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Contact
-    </h2>
-    <div className={`${styles.contactCard} fade-in-up`}>
-      <p>
-        {site.relocation}. Reach out on LinkedIn or download the résumé.
-      </p>
-      {/* TODO: Seth — drop the current résumé at public/resume.pdf (served as /resume.pdf). */}
-      <div className={styles.heroActions}>
+export default function Contact() {
+  return (
+    <section id="contact" className="cta-band" aria-labelledby="contact-heading">
+      <div>
+        <p className="kicker mono">Contact</p>
+        <h2 id="contact-heading">Seeking SRE, Platform Infrastructure</h2>
+        <p>
+          {site.seeking}. Download the résumé, write on LinkedIn, or email me.
+        </p>
+      </div>
+      <div className="hero-actions">
+        <a href={site.resumePath} className="btn btn-primary">
+          Download résumé
+        </a>
         <a
           href={site.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${styles.ctaButton} hover-lift linkedin-frosted-glass`}
+          className="btn btn-outline"
         >
           LinkedIn
         </a>
-        <a href={site.resumePath} className={`${styles.secondaryButton} hover-lift`} download>
-          Download Résumé
-        </a>
-        <a
-          href="https://www.rileyinvestmentgroup.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${styles.secondaryButton} hover-lift`}
-        >
-          RIG Storefront
+        <a href={`mailto:${site.email}`} className="btn btn-outline">
+          Email
         </a>
       </div>
-    </div>
-  </section>
-);
-
-export default Contact;
+    </section>
+  );
+}
