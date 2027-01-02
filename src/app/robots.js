@@ -1,11 +1,8 @@
-import { site } from './data';
+import { site } from "./data";
 
 export default function robots() {
   return {
-    rules: {
-      userAgent: '*',
-      allow: '/',
-    },
+    rules: { userAgent: "*", allow: "/" },
     sitemap: `${site.url}/sitemap.xml`,
     host: site.url,
   };
