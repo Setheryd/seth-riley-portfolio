@@ -1,66 +1,76 @@
-import Image from 'next/image';
-import styles from '@/app/page.module.css';
-import headshot from '@/app/assets/headshot.png';
 import { site } from '@/app/data';
+import CommitStats from './CommitStats';
+import PortraitPhoto from './PortraitPhoto';
 
 const Hero = () => (
-  <section className={`${styles.hero} gradient-bg`} aria-labelledby="hero-name">
-    <div className={`${styles.heroTextContainer} fade-in-left`}>
-      <h1 id="hero-name" className={`${styles.heroTitle} hero-gradient hero-name-shine`}>
-        {site.name}
-      </h1>
-      <h2 className={styles.heroSubtitle}>{site.title}</h2>
-      <p className={styles.relocationBadge}>{site.relocation}</p>
-      <p className={styles.heroDescription}>
-        I build and operate reliable platform infrastructure — Linux, containers, scheduled jobs,
-        and cloud services — with a data and AI background that helps me keep production systems
-        observable, recoverable, and useful to the business.
+  <section className="hero" aria-labelledby="hero-name">
+    <div className="hero-copy">
+      <p className="kicker">
+        <span className="kicker-dot" aria-hidden="true" />
+        Mission profile · Platform infrastructure
       </p>
-      <div className={styles.heroActions}>
-        <a href="#projects" className={`${styles.ctaButton} hover-lift work-frosted-glass`}>
-          View My Work
+      <h1 id="hero-name" className="hero-name">
+        <span className="sr-only">{site.name}</span>
+        <span className="hero-name-track" aria-hidden="true">
+          {['Seth', 'Riley'].map((word, wordIndex) => (
+            <span className="hero-name-line" key={word}>
+              {word.split('').map((letter, index) => (
+                <span
+                  key={`${word}-${letter}-${index}`}
+                  className="hero-letter"
+                  style={{ '--i': wordIndex * 5 + index }}
+                >
+                  {letter}
+                </span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </h1>
+      <p className="hero-role">{site.title}</p>
+      <p className="relocation-badge">{site.seeking}</p>
+      <p className="hero-lede">
+        From analyst to developer. I design the warehouse, ship the APIs, and operate the platform
+        underneath — Linux, containers, scheduled jobs, and cloud services — so production systems
+        stay observable and recoverable.
+      </p>
+      <div className="hero-actions">
+        <a href="#acceling" className="btn btn-primary">
+          Acceling platform
         </a>
-        <a
-          href={site.resumePath}
-          className={`${styles.secondaryButton} hover-lift`}
-          download
-        >
-          Download Résumé
+        <a href="#stack" className="btn btn-ghost">
+          The stack
+        </a>
+        <a href={site.resumePath} className="btn btn-ghost" download>
+          Download résumé
         </a>
         <a
           href={site.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${styles.secondaryButton} hover-lift linkedin-frosted-glass`}
+          className="btn btn-ghost"
         >
-          Connect on LinkedIn
+          LinkedIn
         </a>
       </div>
+      <CommitStats />
     </div>
 
-    <div className={`${styles.heroImageContainer} fade-in-right scale-in`}>
-      <Image
-        src={headshot}
-        alt="Headshot of Seth Riley, Data and Platform Engineer focused on site reliability"
-        width={280}
-        height={280}
-        priority={true}
-        className={`${styles.heroImage} animated-svg`}
-      />
-      <div className="hero-orbit" aria-hidden="true">
-        <span className="hero-orbit-dot dot-sm" style={{ transform: 'translate(-50%, -50%) rotate(15deg)' }} />
-        <span className="hero-orbit-dot dot-md" style={{ transform: 'translate(-50%, -50%) rotate(120deg)' }} />
-        <span className="hero-orbit-dot dot-lg" style={{ transform: 'translate(-50%, -50%) rotate(240deg)' }} />
+    <div className="hero-portrait">
+      <div className="portrait-frame">
+        <span className="portrait-corner tl" aria-hidden="true" />
+        <span className="portrait-corner tr" aria-hidden="true" />
+        <span className="portrait-corner bl" aria-hidden="true" />
+        <span className="portrait-corner br" aria-hidden="true" />
+        <div className="portrait-orbit" aria-hidden="true" />
+        <div className="portrait-photo">
+          <PortraitPhoto />
+        </div>
+        <p className="portrait-caption">
+          <span>ID · SR-01</span>
+          <span>STATUS · OPEN</span>
+        </p>
       </div>
-
-      <svg
-        className={`${styles.heroImageFrame} animated-svg`}
-        viewBox="0 0 100 100"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <circle cx="50" cy="50" r="48" />
-      </svg>
     </div>
   </section>
 );

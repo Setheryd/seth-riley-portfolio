@@ -1,38 +1,40 @@
-import styles from '@/app/page.module.css';
+import Reveal from './Reveal';
 
 const Experience = ({ experience }) => (
-  <section id="experience" className={`${styles.section} gradient-bg`} aria-labelledby="experience-heading">
-    <h2 id="experience-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Professional Experience
-    </h2>
-    <div className={styles.timeline}>
+  <section id="experience" className="section" aria-labelledby="experience-heading">
+    <Reveal>
+      <p className="kicker">05 · Record</p>
+      <h2 id="experience-heading" className="section-title">
+        Professional experience
+      </h2>
+    </Reveal>
+    <ol className="timeline">
       {experience.map((job, index) => (
-        <article
-          className={`${styles.timelineItem} fade-in-up timeline-dot-gradient`}
+        <Reveal
+          as="li"
           key={`${job.company}-${job.title}`}
-          style={{ animationDelay: `${index * 0.3}s` }}
+          delay={index * 60}
+          className={`timeline-item ${job.sideVenture ? 'is-side-venture' : ''}`}
         >
-          <h3 className="text-glow">{job.title}</h3>
-          <p>
-            <strong>{job.company}</strong>
-          </p>
-          {job.duration ? (
-            <p>
-              <em>{job.duration}</em>
+          <div className="timeline-marker" aria-hidden="true" />
+          <article>
+            <p className="timeline-kicker">
+              {job.sideVenture ? 'Side venture · ' : ''}
+              {job.duration || 'Hardware'}
             </p>
-          ) : null}
-          {job.details && (
-            <ul>
-              {job.details.map((detail) => (
-                <li key={detail} className="animated-svg">
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          )}
-        </article>
+            <h3>{job.title}</h3>
+            <p className="timeline-company">{job.company}</p>
+            {job.details ? (
+              <ul>
+                {job.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            ) : null}
+          </article>
+        </Reveal>
       ))}
-    </div>
+    </ol>
   </section>
 );
 
