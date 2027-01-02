@@ -9,12 +9,13 @@ const AnamorphicReveal = dynamic(() => import('./AnamorphicReveal'), {
   loading: () => <div className="anamorphic-stage anamorphic-fallback">Preparing the reveal…</div>,
 });
 
-export default function AnamorphicSection() {
-  const reduced = usePrefersReducedMotion();
-  const sectionRef = useRef(null);
-  const [near, setNear] = useState(false);
-  const [mode, setMode] = useState('pending');
+const ExplodedServer = dynamic(() => import('./ExplodedServer'), {
+  ssr: false,
+  loading: () => <div className="explode-stage anamorphic-fallback">Preparing the rack…</div>,
+});
 
+function useLiveMode(reduced) {
+  const [mode, setMode] = useState('pending');
   useEffect(() => {
     const update = () => {
       const coarse = window.matchMedia('(max-width: 720px)').matches;
@@ -25,10 +26,14 @@ export default function AnamorphicSection() {
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
   }, [reduced]);
+  return mode;
+}
 
+function useNear(ref, enabled) {
+  const [near, setNear] = useState(false);
   useEffect(() => {
-    const node = sectionRef.current;
-    if (!node || mode !== 'live') return undefined;
+    const node = ref.current;
+    if (!node || !enabled) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
@@ -36,42 +41,72 @@ export default function AnamorphicSection() {
           observer.disconnect();
         }
       },
-      { rootMargin: '240px' }
+      { rootMargin: '280px' }
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [mode]);
+  }, [ref, enabled]);
+  return near;
+}
 
+export default function AnamorphicSection() {
+  const reduced = usePrefersReducedMotion();
+  const mode = useLiveMode(reduced);
+  const revealRef = useRef(null);
+  const explodeRef = useRef(null);
+  const revealNear = useNear(revealRef, mode === 'live');
+  const explodeNear = useNear(explodeRef, mode === 'live');
   const fallback = mode !== 'live';
 
   return (
-    <section
-      id="reveal"
-      ref={sectionRef}
-      className={fallback ? 'anamorphic anamorphic-static' : 'anamorphic'}
-      aria-labelledby="reveal-heading"
-    >
-      <div className="anamorphic-sticky">
-        <div className="section-head">
-          <div>
+    <>
+      <section
+        id="reveal"
+        ref={revealRef}
+        className={fallback ? 'anamorphic anamorphic-static' : 'anamorphic'}
+        aria-labelledby="reveal-heading"
+      >
+        <div className="anamorphic-sticky">
+          <div className="anamorphic-copy">
             <p className="kicker">One angle</p>
             <h2 id="reveal-heading">The pieces only agree once</h2>
           </div>
-          <p className="section-copy">
-            Server parts, chips, cable, and wafer shards sit in apparent disorder. Scroll to orbit. From one camera angle they line up as SETH RILEY. Past that angle they separate again. The positions never change.
-          </p>
+          {fallback ? (
+            <div className="anamorphic-stage anamorphic-fallback">
+              <p className="anamorphic-name">SETH RILEY</p>
+              <p>Static view for reduced motion or a low-power screen.</p>
+            </div>
+          ) : revealNear ? (
+            <AnamorphicReveal />
+          ) : (
+            <div className="anamorphic-stage anamorphic-fallback">Scroll closer to load the reveal.</div>
+          )}
         </div>
-        {fallback ? (
-          <div className="anamorphic-stage anamorphic-fallback">
-            <p className="anamorphic-name">SETH RILEY</p>
-            <p>Static view for reduced motion or a low-power screen. The scroll orbit is the full version.</p>
+      </section>
+
+      <section
+        id="explode"
+        ref={explodeRef}
+        className={fallback ? 'explode anamorphic-static' : 'explode'}
+        aria-labelledby="explode-heading"
+      >
+        <div className="anamorphic-sticky">
+          <div className="anamorphic-copy">
+            <p className="kicker">Second beat</p>
+            <h2 id="explode-heading">The rack comes apart, then becomes the lab</h2>
           </div>
-        ) : near ? (
-          <AnamorphicReveal />
-        ) : (
-          <div className="anamorphic-stage anamorphic-fallback">Scroll closer to load the reveal.</div>
-        )}
-      </div>
-    </section>
+          {fallback ? (
+            <div className="explode-stage anamorphic-fallback">
+              <p className="anamorphic-name">Compute · Storage · Network · Power</p>
+              <p>Sentinel, Pilot, AccelingPC, and the droplet.</p>
+            </div>
+          ) : explodeNear ? (
+            <ExplodedServer />
+          ) : (
+            <div className="explode-stage anamorphic-fallback">Scroll closer to load the rack.</div>
+          )}
+        </div>
+      </section>
+    </>
   );
 }

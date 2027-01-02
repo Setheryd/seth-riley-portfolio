@@ -28,6 +28,7 @@ export const site = {
 export const navItems = [
   { id: "overview", label: "Overview", hint: "Hero and operator panel" },
   { id: "reveal", label: "Reveal", hint: "Anamorphic name" },
+  { id: "explode", label: "Rack", hint: "Exploded server" },
   { id: "mission", label: "Mission", hint: "Why this work" },
   { id: "sre", label: "SRE", hint: "Reliability in practice" },
   { id: "fit", label: "Fit", hint: "Role evidence matrix" },

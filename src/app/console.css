@@ -930,9 +930,12 @@
   font-weight: 600;
 }
 
-.anamorphic {
-  height: 280vh;
-  margin: 1.5rem 0 2rem;
+.anamorphic,
+.explode {
+  height: 320vh;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
 }
 
 .anamorphic-static {
@@ -941,9 +944,9 @@
 
 .anamorphic-sticky {
   position: sticky;
-  top: 4.5rem;
+  top: 0;
+  height: 100vh;
   display: grid;
-  gap: 0.8rem;
 }
 
 .anamorphic-static .anamorphic-sticky {
@@ -958,31 +961,93 @@
   max-width: 46rem;
 }
 
-.anamorphic-stage {
+.anamorphic-copy {
+  position: absolute;
+  z-index: 2;
+  top: 5.2rem;
+  left: max(1rem, calc((100vw - 1180px) / 2));
+  max-width: 28rem;
+  pointer-events: none;
+}
+
+.anamorphic-copy h2 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+}
+
+.anamorphic-stage,
+.explode-stage {
   position: relative;
-  min-height: min(46vh, 420px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+  height: 100vh;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 45%, rgba(94, 234, 212, 0.1), transparent 58%),
-    #070b12;
+    radial-gradient(circle at 50% 48%, rgba(94, 234, 212, 0.12), transparent 52%),
+    #05080d;
+}
+
+.anamorphic-stage.is-locked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(186, 255, 244, 0.28), transparent 42%);
+  animation: lock-glint 700ms ease-out;
+}
+
+@keyframes lock-glint {
+  from { opacity: 0; }
+  35% { opacity: 1; }
+  to { opacity: 0.25; }
 }
 
 .anamorphic-canvas,
-.anamorphic-canvas canvas {
+.anamorphic-canvas canvas,
+.explode-canvas,
+.explode-canvas canvas {
   width: 100%;
-  height: min(46vh, 420px);
+  height: 100%;
   display: block;
 }
 
 .anamorphic-caption {
   position: absolute;
-  left: 1rem;
-  bottom: 0.8rem;
+  left: 50%;
+  bottom: 8vh;
   margin: 0;
+  transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--mint);
+  opacity: 0;
+}
+
+.anamorphic-caption.is-visible {
+  opacity: 1;
+}
+
+.explode-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: -0.4rem 0 0 0.6rem;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(7, 12, 18, 0.82);
+  color: var(--text);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+.explode-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--mint);
 }
@@ -1181,6 +1246,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .anamorphic-stage.is-locked::after {
+    animation: none;
+  }
   .live-dot,
   .topology-edge.drawn,
   .kinetic-name {
