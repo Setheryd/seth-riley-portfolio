@@ -6,11 +6,11 @@ These are the remaining gaps after replacing sample widgets and demo metrics wit
 2. **Public email.** The site uses `seth.riley@comcast.net`, which is the address already associated with this project. Confirm the address that should be public.
 3. **LinkedIn title.** LinkedIn still lists Acceling as Sr. Data Analyst & Full-Stack Developer. The site uses Director of Data Engineering & AI Solutions, as requested. Confirm that title is the one to publish.
 4. **Kubernetes and Terraform demo.** Both stay marked "Actively building." Add the public repo link when the k3s / Terraform lab is ready.
-5. **"Beautiful super quest" and "transient models."** The dossier could not resolve these phrases. They are omitted until Seth says what they refer to.
+5. **"Beautiful super quest."** The dossier could not resolve this phrase. It is omitted until Seth says what it refers to.
 6. **Local cron-worker API credit.** The site says Seth directed the team that built it. Confirm that wording.
 7. **Cost savings.** No scale-to-zero or cron-offload savings figure is published, because none was verified.
 8. **OCR and profile creation.** The dossier does not show that model output creates profiles, and it has no accuracy or throughput figures. The site describes suggestions and human review only.
-9. **Installable PWA.** A checklist exists, but no web app manifest was found. The site does not call the frontend an installable PWA.
+9. **Web app manifest.** A manifest now ships with the icons. The site still does not call the frontend an installable PWA.
 10. **NVIDIA SimReady gaps.** The catalog has no server rack, CPU, GPU, circuit board, or UPS. Those remain procedural or previously credited CC0 / CC BY models. Warehouse `rack_*` assets are storage shelving, not server racks, and were not used.
 
 ## NVIDIA SimReady search

@@ -163,11 +163,11 @@ export const rigPlatform = {
   company: "Riley Investment Group LLC",
   role: "CEO, side venture",
   summary:
-    "A side venture alongside the engineering career. Riley Investment Group is a hardware and infrastructure business. The systems behind it are reliability work: pollers, a Postgres warehouse, market-data sync, a publish guard, and gated automation.",
+    "A side venture alongside the engineering career. Riley Investment Group is a hardware and infrastructure business. The systems behind it are reliability work: pollers, Cerberus, market-data sync, a publish guard, and gated automation.",
   systems: [
     { name: "Distributor pollers", detail: "Price and availability checks with alerts. Purchasing stays in dry-run by default." },
-    { name: "Postgres warehouse", detail: "Operational schema and Alembic migrations for sync state." },
-    { name: "Market-data sync", detail: "Quota-aware sync that lands results in the warehouse." },
+    { name: "Cerberus", detail: "Cerberus is the Postgres system of record behind RIG's price, availability, and market-data automation on Sentinel. It holds the operational schema, with Alembic migrations for sync state." },
+    { name: "Market-data sync", detail: "Quota-aware sync that lands results in Cerberus." },
     { name: "Publish guard", detail: "Fail-closed policy check that refuses an unsafe listing and records the refusal." },
   ],
 };

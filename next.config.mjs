@@ -37,16 +37,6 @@ const nextConfig = {
       { source: "/og-linkedin.jpg", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },
     ];
   },
-  async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.seth-riley.com" }],
-        destination: "https://seth-riley.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default nextConfig;
