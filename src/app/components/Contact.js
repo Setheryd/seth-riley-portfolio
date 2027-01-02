@@ -1,39 +1,31 @@
-import styles from '@/app/page.module.css';
 import { site } from '@/app/data';
 
-const Contact = () => (
-  <section id="contact" className={`${styles.section} gradient-bg`} aria-labelledby="contact-heading">
-    <h2 id="contact-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Contact
-    </h2>
-    <div className={`${styles.contactCard} fade-in-up`}>
-      <p>
-        {site.relocation}. Reach out on LinkedIn or download the résumé.
-      </p>
-      {/* TODO: Seth — drop the current résumé at public/resume.pdf (served as /resume.pdf). */}
-      <div className={styles.heroActions}>
-        <a
-          href={site.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${styles.ctaButton} hover-lift linkedin-frosted-glass`}
-        >
-          LinkedIn
-        </a>
-        <a href={site.resumePath} className={`${styles.secondaryButton} hover-lift`} download>
-          Download Résumé
-        </a>
-        <a
-          href="https://www.rileyinvestmentgroup.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`${styles.secondaryButton} hover-lift`}
-        >
-          RIG Storefront
-        </a>
+export default function Contact() {
+  return (
+    <section id="contact" className="section" aria-labelledby="contact-heading">
+      <div className="section-head">
+        <div>
+          <p className="kicker">Runbook</p>
+          <h2 id="contact-heading">Contact</h2>
+        </div>
       </div>
-    </div>
-  </section>
-);
-
-export default Contact;
+      <div className="panel contact-card cta-panel">
+        <p className="kicker">{site.seeking}</p>
+        <p>
+          Download the résumé or reach out on LinkedIn. A public email address is not listed on this site yet; LinkedIn is the contact path.
+        </p>
+        <div className="contact-actions">
+          <a className="btn btn-primary" href={site.resumePath} download>
+            Download résumé
+          </a>
+          <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">
+            Email via LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
