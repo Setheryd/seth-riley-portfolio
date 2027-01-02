@@ -1,38 +1,38 @@
-import styles from '@/app/page.module.css';
 import { site } from '@/app/data';
+import Reveal from './Reveal';
 
 const Contact = () => (
-  <section id="contact" className={`${styles.section} gradient-bg`} aria-labelledby="contact-heading">
-    <h2 id="contact-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Contact
-    </h2>
-    <div className={`${styles.contactCard} fade-in-up`}>
-      <p>
+  <section id="contact" className="section contact-section" aria-labelledby="contact-heading">
+    <Reveal className="cta-panel">
+      <p className="kicker">06 · Contact</p>
+      <h2 id="contact-heading" className="section-title">
+        Ready for the next platform
+      </h2>
+      <p className="section-lede">
         {site.relocation}. Reach out on LinkedIn or download the résumé.
       </p>
-      {/* TODO: Seth — drop the current résumé at public/resume.pdf (served as /resume.pdf). */}
-      <div className={styles.heroActions}>
+      <div className="hero-actions">
         <a
           href={site.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${styles.ctaButton} hover-lift linkedin-frosted-glass`}
+          className="btn btn-primary"
         >
-          LinkedIn
+          Connect on LinkedIn
         </a>
-        <a href={site.resumePath} className={`${styles.secondaryButton} hover-lift`} download>
-          Download Résumé
+        <a href={site.resumePath} className="btn btn-ghost" download>
+          Download résumé
         </a>
         <a
           href="https://www.rileyinvestmentgroup.com"
           target="_blank"
           rel="noopener noreferrer"
-          className={`${styles.secondaryButton} hover-lift`}
+          className="btn btn-ghost"
         >
-          RIG Storefront
+          RIG storefront
         </a>
       </div>
-    </div>
+    </Reveal>
   </section>
 );
 
