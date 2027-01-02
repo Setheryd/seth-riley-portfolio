@@ -1,5 +1,5 @@
-import Image from "next/image";
 import AnamorphReveal from "./components/AnamorphReveal";
+import Hero from "./components/Hero";
 import ArchitectureDiagram from "./components/ArchitectureDiagram";
 import HomeLab from "./components/HomeLab";
 import RackSection from "./components/RackSection";
@@ -24,23 +24,7 @@ import { accelingCases, architectureCaption } from "./cases";
 export default function HomePage() {
   return (
     <main id="main">
-      <section id="overview" className="hero section" aria-labelledby="hero-name">
-        <div>
-          <p className="kicker">Platform · data · reliability</p>
-          <h1 id="hero-name">{site.name}</h1>
-          <p className="hero-title">{site.title}</p>
-          <p className="lede">{site.summary}</p>
-          <p className="seeking">{site.seeking}</p>
-          <div className="actions">
-            <a className="btn btn-primary" href={site.resumePath}>Download résumé</a>
-            <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a className="btn" href={`mailto:${site.email}`}>Email</a>
-          </div>
-        </div>
-        <figure className="portrait">
-          <Image src="/assets/headshot.webp" alt="Seth Riley" width={420} height={420} priority />
-        </figure>
-      </section>
+      <Hero />
 
       <section id="mission" className="section" aria-labelledby="mission-heading">
         <p className="kicker">About</p>

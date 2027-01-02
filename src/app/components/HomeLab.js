@@ -17,7 +17,7 @@ export default function HomeLab() {
     <section id="homelab" className="section" aria-labelledby="lab-heading">
       <p className="kicker">Hybrid stack</p>
       <h2 id="lab-heading">{homeLab.heading}</h2>
-      <p className="lede">{homeLab.summary}</p>
+      <p className="lede">{homeLab.summary} Tailscale is the mesh between them.</p>
       <div className="lab-layout">
         <div className="scene-stage">
           <LabScene nodes={homeLab.nodes} activeId={active} onSelect={setActive} />

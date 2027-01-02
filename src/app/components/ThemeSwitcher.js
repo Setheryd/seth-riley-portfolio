@@ -8,11 +8,11 @@ const OPTIONS = [
   { id: "console", label: "Console" },
 ];
 
-export default function ThemeSwitcher() {
+export default function ThemeSwitcher({ placement = "float" }) {
   const { look, setLook } = useLook();
 
   return (
-    <div className="look-switch" role="group" aria-label="Aesthetic">
+    <div className={placement === "hero" ? "look-switch look-switch-hero" : "look-switch"} role="group" aria-label="Aesthetic">
       <p className="look-switch-tip">Same engineer, three interfaces.</p>
       {OPTIONS.map((option) => (
         <button

@@ -5,6 +5,7 @@ import { site } from "./data";
 import { ThemeProvider } from "./components/ThemeProvider";
 import ThemeSwitcher from "./components/ThemeSwitcher";
 import SiteChrome from "./components/SiteChrome";
+import ThemeBackdrop from "./components/ThemeBackdrop";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", display: "swap" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
@@ -38,6 +39,7 @@ export default function RootLayout({ children }) {
         <Script id="look-boot" strategy="beforeInteractive">{themeBoot}</Script>
         <a href="#main" className="skip-link">Skip to content</a>
         <ThemeProvider>
+          <ThemeBackdrop />
           <SiteChrome>{children}</SiteChrome>
           <ThemeSwitcher />
         </ThemeProvider>

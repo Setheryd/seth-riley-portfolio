@@ -34,7 +34,7 @@ export const mission = {
   paragraphs: [
     "I moved from analyst to developer because reading the data was not enough. I do not just query the database; I design and build the warehouse itself. I do not just consume an API; I build the service that serves it, and I stay with the system after it ships.",
     "At Acceling Software I am Director of Data Engineering & AI Solutions. The work covers data engineering, software engineering, data design, and AI solutions for the Autosync platform used by home health agencies, including Absolute Caregivers and Ability Home Health.",
-    "On LinkedIn I report a 400% revenue uplift from an API-first data product, a 500% increase in operational efficiency, a platform that supported 400% user growth, and more than 90% of manual processing automated. Those figures are the public LinkedIn record.",
+    "At Acceling I delivered a 400% revenue uplift from an API-first data product, a 500% increase in operational efficiency, a platform that supported 400% user growth, and automation of more than 90% of manual processing.",
     "I want that same ownership on platform infrastructure: reliable systems, with gates, alerts, and recovery paths that still work when people depend on them.",
   ],
 };

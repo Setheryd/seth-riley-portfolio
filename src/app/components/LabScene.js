@@ -59,7 +59,9 @@ export default function LabScene({ nodes, activeId, onSelect }) {
 
       try {
         const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
+        const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
         const loader = new GLTFLoader();
+        loader.setMeshoptDecoder(MeshoptDecoder);
         await Promise.all(
           nodes.map(
             (node) =>
