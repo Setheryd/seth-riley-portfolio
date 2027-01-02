@@ -54,4 +54,18 @@ Riley Investment Group is presented as a side venture. The public storefront is 
 
 ## Optional assets
 
-Procedural 3D is the default. Drop-in files and sizes are listed in `public/assets/README.md`. Missing files fall back automatically. About and mission copy lives in `src/app/data.js`.
+Procedural 3D is the fallback. Drop-in files and sizes are listed in `public/assets/README.md`. Missing files fall back automatically. About and mission copy lives in `src/app/data.js`.
+
+## Credits
+
+3D models used in the stack section:
+
+- “Server Rack” by vinish.dev, [source](https://vinish.dev/free-3d-models/server-room), CC BY 4.0. Used for Sentinel. Optimized with meshopt and WebP textures.
+- “Graphics Card” by Mint, [source](https://mint.gg/free-3d-models/graphics-card), CC0 1.0. Used for Pilot. Optimized with meshopt and WebP textures.
+- “CPU Processor Chip” by Mint, [source](https://mint.gg/free-3d-models/cpu-processor-chip), CC0 1.0. Used for AccelingPC. Optimized with meshopt and WebP textures.
+- “Network Switch” by vinish.dev, [source](https://vinish.dev/free-3d-models/server-room), CC BY 4.0. Used for Droplet. Optimized with meshopt and WebP textures.
+- `computer_desktop_tower_a01` from NVIDIA SimReady Assets, [source](https://huggingface.co/datasets/nvidia/simready-assets), CC BY 4.0. Used for Pilot and the anamorphic reveal. Converted from OpenUSD to GLB, decimated, and compressed.
+
+SimReady was checked first across all 3,285 asset folders. It has no server rack, GPU, CPU/chip, or network switch. Those four motifs use the earlier free sources. Warehouse racks in SimReady are pallet racks, not server cabinets.
+
+No suitable free silicon-wafer model was used; the CPU model covers the chip motif. No space or launch model was added, to avoid trademarked hardware. If a GLB fails to load, the scene keeps the procedural node.

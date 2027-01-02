@@ -39,9 +39,8 @@ export default function Hero({ assets = {} }) {
           <span className="badge">Director of Data Engineering & AI Solutions</span>
         </div>
         <p className="hero-copy">
-          I build and operate reliable platform infrastructure — Linux, containers, scheduled jobs,
-          and cloud services — with a data and AI background that helps me keep production systems
-          observable, recoverable, and useful to the business.
+          I design the warehouse, ship the API, and operate the platform underneath it. The work is
+          ownership of the full lifecycle, from raw data to systems that stay reliable.
         </p>
         <CommitStats />
         <div className="hero-actions">
@@ -85,8 +84,8 @@ export default function Hero({ assets = {} }) {
             src={assetSlots.headshot}
             available={assets.headshot}
             alt="Headshot of Seth Riley, Data and Platform Engineer focused on site reliability"
-            width={560}
-            height={560}
+            width={800}
+            height={800}
             fallback={
               <Image
                 src={headshot}

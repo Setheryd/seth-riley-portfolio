@@ -61,10 +61,15 @@ export default function HomeLabScene({ nodes, activeId, onSelect, reducedMotion 
       grid.position.y = -1.7;
       scene.add(grid);
 
-      const ambient = new THREE.AmbientLight(0xffffff, dark() ? 0.55 : 0.85);
-      const key = new THREE.PointLight(ok(), 18, 16);
-      key.position.set(2.4, 2.8, 3.2);
-      scene.add(ambient, key);
+      const ambient = new THREE.AmbientLight(0xffffff, dark() ? 0.7 : 1.05);
+      const hemi = new THREE.HemisphereLight(0xffffff, dark() ? 0x1a1c1e : 0xd9d9d9, 0.85);
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(2.8, 4.2, 3.6);
+      const fill = new THREE.PointLight(ok(), 10, 18);
+      fill.position.set(-2.2, 1.6, 2.4);
+      scene.add(ambient, hemi, key, fill);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
 
       const particleCount = window.innerWidth < 760 ? 180 : 420;
       const positions = new Float32Array(particleCount * 3);
@@ -145,7 +150,9 @@ export default function HomeLabScene({ nodes, activeId, onSelect, reducedMotion 
       const tryModels = async () => {
         try {
           const { GLTFLoader } = await import('three/examples/jsm/loaders/GLTFLoader.js');
+          const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js');
           const loader = new GLTFLoader();
+          loader.setMeshoptDecoder(MeshoptDecoder);
           await Promise.all(
             nodes.map(
               (node) =>
@@ -167,9 +174,16 @@ export default function HomeLabScene({ nodes, activeId, onSelect, reducedMotion 
                         return;
                       }
                       const model = gltf.scene;
-                      model.scale.setScalar(0.55);
+                      const box = new THREE.Box3().setFromObject(model);
+                      const size = box.getSize(new THREE.Vector3());
+                      const longest = Math.max(size.x, size.y, size.z, 0.001);
+                      model.scale.setScalar(0.95 / longest);
+                      const fitted = new THREE.Box3().setFromObject(model);
+                      const center = fitted.getCenter(new THREE.Vector3());
+                      model.position.sub(center);
                       entry.group.add(model);
                       entry.core.visible = false;
+                      entry.halo.visible = false;
                       resolve();
                     },
                     undefined,

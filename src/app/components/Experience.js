@@ -1,3 +1,5 @@
+import { certifications, education } from '@/app/data';
+
 export default function Experience({ experience }) {
   return (
     <section id="experience" className="section" aria-labelledby="experience-heading">
@@ -24,6 +26,24 @@ export default function Experience({ experience }) {
             </div>
           </article>
         ))}
+      </div>
+      <div className="repo-grid" style={{ marginTop: 12 }}>
+        <article className="card">
+          <p className="kicker mono">Education</p>
+          <h3>{education.school}</h3>
+          <p>{education.degree}</p>
+          <p className="repo-meta mono">{education.years}</p>
+        </article>
+        <article className="card">
+          <p className="kicker mono">Certifications</p>
+          <div className="tags">
+            {certifications.map((item) => (
+              <span key={item} className="tag">
+                {item}
+              </span>
+            ))}
+          </div>
+        </article>
       </div>
     </section>
   );

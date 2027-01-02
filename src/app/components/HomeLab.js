@@ -28,6 +28,7 @@ export default function HomeLab({ nodes = homeLab.nodes, assets = {} }) {
   const [activeId, setActiveId] = useState(nodes[0].id);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [webgl, setWebgl] = useState(true);
+  const [sceneReady, setSceneReady] = useState(false);
   const active = nodes.find((node) => node.id === activeId) || nodes[0];
 
   useEffect(() => {
@@ -41,10 +42,21 @@ export default function HomeLab({ nodes = homeLab.nodes, assets = {} }) {
     } catch {
       setWebgl(false);
     }
-    return () => media.removeEventListener('change', sync);
+    const section = document.getElementById('stack');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setSceneReady(true);
+      },
+      { rootMargin: '240px' }
+    );
+    if (section) observer.observe(section);
+    return () => {
+      media.removeEventListener('change', sync);
+      observer.disconnect();
+    };
   }, []);
 
-  const showScene = webgl && !reducedMotion;
+  const showScene = webgl && !reducedMotion && sceneReady;
 
   return (
     <section id="stack" className="section" aria-labelledby="stack-heading">
@@ -98,6 +110,7 @@ export default function HomeLab({ nodes = homeLab.nodes, assets = {} }) {
             <p className="mono">{active.role}</p>
             <h3>{active.name}</h3>
             <p>{active.detail}</p>
+            {active.motif ? <p className="mono">Motif: {active.motif}</p> : null}
             <p className="card-note">Connected over the {homeLab.mesh}. No addresses or ports are published.</p>
           </article>
         </div>

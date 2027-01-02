@@ -16,13 +16,21 @@ export const site = {
 // About / mission copy lives here so later LinkedIn source material can be dropped in
 // without touching layout components.
 export const mission = {
-  heading: "Mission",
+  heading: "About",
   paragraphs: [
-    "I want to build reliable infrastructure for the most ambitious hardware people make. The work that holds my attention is the unglamorous part: the poller that notices drift, the gate that refuses an unsafe action, the recovery path that still works at 2 a.m.",
-    "I am seeking a Site Reliability Engineer role in platform infrastructure, in Austin or Bastrop, Texas, and I am open to relocation. I care about systems that have to stay up because other people depend on them.",
+    "I came up from analyst to developer. I do not just query the database; I design and build the data warehouse itself. I do not just read an API; I engineer the service that serves it, and I stay with the system after it ships.",
+    "I take ownership of the entire data lifecycle, from ingestion and warehousing through APIs, automation, and the infrastructure that has to stay up. The outcomes I care about are measurable: on LinkedIn I report a 400% revenue uplift from an API-first data product, a 500% increase in operational efficiency, a platform that supported 400% user growth, and more than 90% of manual processing automated.",
+    "I want that same ownership on platform infrastructure: reliable systems for ambitious hardware, with gates, alerts, and recovery paths that still work when people depend on them. I am seeking SRE, Platform Infrastructure work in Austin or Bastrop, Texas, and I am open to relocation.",
     "The longer aim is to expand the scope and scale of consciousness. Reliable infrastructure is how ambitious work keeps going long enough to matter.",
   ],
 };
+
+export const impact = [
+  { value: "400%", label: "revenue uplift from an API-first data product" },
+  { value: "500%", label: "operational efficiency, as reported on LinkedIn" },
+  { value: "400%", label: "user growth supported without performance degradation" },
+  { value: "90%+", label: "manual data processing automated" },
+];
 
 export const srePractice = [
   {
@@ -99,13 +107,15 @@ export const homeLab = {
       detail:
         "Linux and Windows host for the Postgres database, MCP servers, and scheduled jobs.",
       asset: "/assets/models/sentinel.glb",
+      motif: "Server rack",
     },
     {
       id: "pilot",
       name: "Pilot",
       role: "Main workstation",
       detail: "Primary Windows workstation for day-to-day engineering.",
-      asset: "/assets/models/pilot.glb",
+      asset: "/assets/models/tower.glb",
+      motif: "Desktop tower",
     },
     {
       id: "accelingpc",
@@ -113,6 +123,7 @@ export const homeLab = {
       role: "On-prem work server",
       detail: "Always-on on-prem server for Acceling platform work.",
       asset: "/assets/models/accelingpc.glb",
+      motif: "CPU",
     },
     {
       id: "droplet",
@@ -120,16 +131,61 @@ export const homeLab = {
       role: "Cloud pollers",
       detail: "DigitalOcean droplet that runs distributor and market-data pollers.",
       asset: "/assets/models/droplet.glb",
+      motif: "Network switch",
     },
   ],
 };
 
 export const assetSlots = {
   headshot: "/assets/headshot.webp",
+  headshotAvif: "/assets/headshot.avif",
   heroRender: "/assets/hero-render.webp",
   labLoop: "/assets/lab-loop.mp4",
   labPoster: "/assets/lab-poster.webp",
 };
+
+export const modelCredits = [
+  {
+    name: "Server Rack",
+    author: "vinish.dev",
+    license: "CC BY 4.0",
+    source: "https://vinish.dev/free-3d-models/server-room",
+    usedFor: "Sentinel",
+    note: "Optimized with meshopt and WebP textures.",
+  },
+  {
+    name: "Graphics Card",
+    author: "Mint",
+    license: "CC0 1.0",
+    source: "https://mint.gg/free-3d-models/graphics-card",
+    usedFor: "Pilot",
+    note: "Optimized with meshopt and WebP textures.",
+  },
+  {
+    name: "CPU Processor Chip",
+    author: "Mint",
+    license: "CC0 1.0",
+    source: "https://mint.gg/free-3d-models/cpu-processor-chip",
+    usedFor: "AccelingPC",
+    note: "Optimized with meshopt and WebP textures.",
+  },
+  {
+    name: "computer_desktop_tower_a01",
+    author: "NVIDIA SimReady Assets",
+    license: "CC BY 4.0",
+    source: "https://huggingface.co/datasets/nvidia/simready-assets",
+    usedFor: "Pilot and the anamorphic reveal",
+    note: "Converted from OpenUSD to GLB, decimated, and compressed.",
+  },
+  {
+    name: "Network Switch",
+    author: "vinish.dev",
+    license: "CC BY 4.0",
+    source: "https://vinish.dev/free-3d-models/server-room",
+    usedFor: "Droplet",
+    note: "Optimized with meshopt and WebP textures.",
+  },
+];
 
 export const accelingPlatform = {
   role: "Director of Data Engineering & AI Solutions",
@@ -493,19 +549,18 @@ export const websites = [
 
 export const skills = [
   {
-    category: "Platform & Reliability",
+    category: "Cloud & DevOps",
     items: [
-      "Linux",
-      "Docker",
-      "GitHub Actions CI",
-      "DigitalOcean",
-      "Azure (Container Apps, Data Factory)",
-      "Tailscale",
-      "Observability",
-      "Cron / scheduled jobs",
-      "Bash Scripting",
+      "Azure (Container Apps, Data Factory, Blob Storage)",
       "Oracle Cloud (OCI)",
+      "Docker",
       "Git",
+      "GitHub Actions (CI/CD)",
+      "Cron",
+      "Linux",
+      "Virtual Machines",
+      "Tailscale",
+      "DigitalOcean",
     ],
   },
   {
@@ -513,12 +568,14 @@ export const skills = [
     items: [
       "Python (Pandas, PySpark)",
       "SQL",
-      "PostgreSQL / Alembic",
       "ETL / ELT",
       "Oracle",
+      "PostgreSQL",
       "Snowflake",
+      "Apache Spark",
       "Data Architecture",
       "Data Modeling",
+      "Data Warehousing",
       "Data Governance",
     ],
   },
@@ -528,12 +585,14 @@ export const skills = [
       "Flask",
       "FastAPI",
       "Node.js",
-      "Express.js",
       "REST APIs",
       "Webhooks",
       "Nginx",
       "API Design & Security",
       "Microservices",
+      "Next.js",
+      "React",
+      "Electron",
     ],
   },
   {
@@ -544,22 +603,13 @@ export const skills = [
       "Predictive Modeling",
       "Scikit-learn",
       "Jupyter Notebooks",
-      "LangChain",
+      "NumPy",
+      "Machine Learning",
     ],
   },
   {
-    category: "Frontend & Visualization",
-    items: [
-      "Next.js",
-      "Vue.js",
-      "React",
-      "JavaScript/TypeScript",
-      "Electron",
-      "Tableau",
-      "Power BI",
-      "Metabase",
-      "DAX",
-    ],
+    category: "BI & Visualization",
+    items: ["Tableau", "Power BI", "Metabase", "DAX", "Data Visualization"],
   },
   {
     category: "Currently learning",
@@ -573,18 +623,12 @@ export const experience = [
     company: "Acceling Software LLC",
     duration: "July 2024 - Present",
     details: [
-      "Spearheaded a multi-disciplinary engineering team to architect and deploy end-to-end data solutions, transforming raw data into monetizable API products.",
-      "Engineered a cloud data platform on Azure and OCI that successfully supported a 400% user base increase without performance degradation.",
-      "Delivered a 400% revenue uplift by launching a new API-first data product, managing the entire lifecycle from data ingestion to monetization.",
-      "Automated over 90% of manual data processing by deploying a fleet of resilient Playwright scrapers and ETL jobs.",
-    ],
-  },
-  {
-    title: "GPU & Server Hardware",
-    company: "Megagrid",
-    duration: null,
-    details: [
-      "GPU and server hardware business focused on high-end compute hardware.",
+      "Scope: data engineering, software engineering, data design, and AI solutions.",
+      "Architected and deployed end-to-end data solutions, from ingestion and cloud warehousing to production APIs.",
+      "On LinkedIn: delivered a 400% revenue uplift by launching an API-first data product, from ingestion to monetization.",
+      "On LinkedIn: increased operational efficiency by 500% with predictive models and self-service analytics.",
+      "On LinkedIn: the cloud data platform supported a 400% user base increase without performance degradation.",
+      "On LinkedIn: automated over 90% of manual data processing with Playwright scrapers and ETL jobs.",
     ],
   },
   {
@@ -592,10 +636,9 @@ export const experience = [
     company: "Absolute Caregivers, LLC",
     duration: "Mar 2022 – Present",
     details: [
-      "Architected and executed a complete overhaul of the patient intake and data management infrastructure, enabling a 400% increase in patient base capacity.",
-      "Championed the company's innovation strategy, deploying new technologies like predictive analytics and process automation tools.",
-      "Led quarterly, company-wide business intelligence presentations, translating complex performance metrics into actionable insights for executive leadership.",
-      "Developed and governed the enterprise data strategy, establishing KPIs and data governance policies.",
+      "Overhauled patient intake and data management infrastructure, enabling a 400% increase in patient base capacity.",
+      "Led the technology agenda, including predictive analytics and process automation.",
+      "Established KPIs, data governance policies, and the reporting framework used for operational decisions.",
     ],
   },
   {
@@ -603,17 +646,31 @@ export const experience = [
     company: "Ability Home Health LLC",
     duration: "Mar 2022 – Present",
     details: [
-      "Analyzed large-scale healthcare datasets to optimize business operations, contributing to a 15% increase in operational efficiency.",
-      "Developed and maintained Tableau dashboards for executive reporting on key healthcare metrics.",
+      "Organized healthcare datasets, analyzed operations, and reported findings for management decisions.",
     ],
   },
   {
-    title: "Data Integrity & Project Coordination",
+    title: "Data Integrity Analyst",
     company: "Custom Concrete",
-    duration: "Mar 2020 – Mar 2022",
+    duration: "Nov 2021 – Mar 2022",
     details: [
-      "Managed construction projects valued at up to $15M, leveraging MS Project to track timelines, analyze costs, and improve estimate accuracy.",
-      "Analyzed cross-departmental datasets (Sales, Finance) to identify performance trends and provide data-driven recommendations.",
+      "Analyzed cross-departmental sales, marketing, and finance data and presented findings to executive management.",
+    ],
+  },
+  {
+    title: "Residential Project Coordinator",
+    company: "Custom Concrete",
+    duration: "Mar 2020 – Nov 2021",
+    details: [
+      "Managed single-home construction projects valued at up to $15M, using Microsoft Project for timelines, cost, and delivery.",
+    ],
+  },
+  {
+    title: "Director Online Sales",
+    company: "Amazon",
+    duration: "Jun 2017 – Mar 2022",
+    details: [
+      "Built and scaled an e-commerce business, with more than $50,000 in revenue in a single quarter.",
     ],
   },
   {
@@ -625,4 +682,22 @@ export const experience = [
       "Operate the reliability systems behind the business: distributor pollers, a Postgres warehouse, market-data sync, a publish guard, and gated automation.",
     ],
   },
+];
+
+export const education = {
+  school: "Indiana University Indianapolis",
+  degree: "Bachelor of Science, Kinesiology and Exercise Science",
+  years: "2013 – 2018",
+};
+
+export const certifications = [
+  "DP-203: Data Engineering on Microsoft Azure",
+  "IBM Data Science Professional Certificate",
+  "Google Data Analytics Professional Certificate",
+  "Triggering Zaps with Webhooks",
+  "SQL (Sololearn)",
+  "Python Core (Sololearn)",
+  "DAX (Enterprise DNA)",
+  "Analyzing and Visualizing Data with Microsoft Power BI",
+  "OSHA 10",
 ];

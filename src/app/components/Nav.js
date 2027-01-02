@@ -5,7 +5,8 @@ import { site } from '@/app/data';
 import ThemeToggle from './ThemeToggle';
 
 const links = [
-  { href: '#mission', label: 'Mission' },
+  { href: '#mission', label: 'About' },
+  { href: '#reveal', label: 'Reveal' },
   { href: '#stack', label: 'Stack' },
   { href: '#sre', label: 'SRE' },
   { href: '#acceling', label: 'Acceling' },

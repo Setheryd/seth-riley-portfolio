@@ -1,6 +1,7 @@
 import Hero from './components/Hero';
 import Mission from './components/Mission';
 import HomeLab from './components/HomeLab';
+import AnamorphReveal from './components/AnamorphReveal';
 import SrePractice from './components/SrePractice';
 import FitMatrix from './components/FitMatrix';
 import AccelingPlatform from './components/AccelingPlatform';
@@ -28,6 +29,7 @@ import { hasPublicAsset } from './lib/publicAssets';
 export default function HomePage() {
   const assets = {
     headshot: hasPublicAsset(assetSlots.headshot),
+    headshotAvif: hasPublicAsset(assetSlots.headshotAvif),
     heroRender: hasPublicAsset(assetSlots.heroRender),
     labLoop: hasPublicAsset(assetSlots.labLoop),
     labPoster: hasPublicAsset(assetSlots.labPoster),
@@ -41,6 +43,7 @@ export default function HomePage() {
     <main id="main" className="page">
       <Hero assets={assets} />
       <Mission />
+      <AnamorphReveal />
       <HomeLab nodes={labNodes} assets={assets} />
       <SrePractice />
       <FitMatrix />

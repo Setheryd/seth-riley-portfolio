@@ -6,12 +6,12 @@ export default function Skills({ skills }) {
       <div className="section-head">
         <div>
           <p className="kicker mono">Inventory</p>
-          <h2 id="skills-heading">Stack</h2>
+          <h2 id="skills-heading">Skills</h2>
         </div>
       </div>
       <p className="section-lead">
-        Tools and practices listed on this site. The chart counts listed items in each category; it is
-        not a proficiency score.
+        Grouped from the same skill areas on my LinkedIn profile. The chart counts listed items; it
+        is not a proficiency score.
       </p>
       <div className="skill-layout">
         <div className="skill-groups">
