@@ -31,7 +31,7 @@ export default function Skills({ skills }) {
         <aside className="card" aria-labelledby="skill-chart-heading">
           <h3 id="skill-chart-heading">Listed skills by category</h3>
           <p className="section-lead" style={{ marginTop: 8 }}>
-            Count of items currently listed. Kubernetes and Terraform remain marked as learning.
+            Count of items currently listed. Kubernetes and Terraform are marked as actively building.
           </p>
           <div className="bars">
             {skills.map((group) => (

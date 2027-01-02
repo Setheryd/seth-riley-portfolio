@@ -1,4 +1,10 @@
 const FEATURED_COUNT = 6;
+const ACCELING_COVERED = new Set([
+  'AiDGENT Platform',
+  'serverless_api_router',
+  'Acceling-Software WebApp',
+  'AutoSyncPro-Electron',
+]);
 
 function ProjectCard({ project }) {
   const isPublicLink = Boolean(project.href) && !project.isPrivate;
@@ -37,8 +43,9 @@ function ProjectCard({ project }) {
 }
 
 export default function Projects({ projects }) {
-  const featured = projects.slice(0, FEATURED_COUNT);
-  const earlier = projects.slice(FEATURED_COUNT);
+  const visible = projects.filter((project) => !ACCELING_COVERED.has(project.name));
+  const featured = visible.slice(0, FEATURED_COUNT);
+  const earlier = visible.slice(FEATURED_COUNT);
 
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">

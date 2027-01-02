@@ -9,7 +9,335 @@ export const site = {
   linkedin: "https://www.linkedin.com/in/seth-riley/",
   resumePath: "/resume.pdf",
   relocation: "Open to relocation: Austin, TX",
+  email: "seth.riley@comcast.net",
+  seeking: "Seeking: SRE, Platform Infrastructure, Austin/Bastrop TX, open to relocation",
 };
+
+// About / mission copy lives here so later LinkedIn source material can be dropped in
+// without touching layout components.
+export const mission = {
+  heading: "Mission",
+  paragraphs: [
+    "I want to build reliable infrastructure for the most ambitious hardware people make. The work that holds my attention is the unglamorous part: the poller that notices drift, the gate that refuses an unsafe action, the recovery path that still works at 2 a.m.",
+    "I am seeking a Site Reliability Engineer role in platform infrastructure, in Austin or Bastrop, Texas, and I am open to relocation. I care about systems that have to stay up because other people depend on them.",
+    "The longer aim is to expand the scope and scale of consciousness. Reliable infrastructure is how ambitious work keeps going long enough to matter.",
+  ],
+};
+
+export const srePractice = [
+  {
+    title: "SLO and error-budget thinking",
+    detail:
+      "I treat reliability as a budget: know what must stay healthy, watch the burn, and spend engineering time where the budget is actually being consumed.",
+  },
+  {
+    title: "Monitoring and alerting",
+    detail:
+      "Distributor and market-data pollers raise Discord alerts. APIs expose health checks. The point is to see failure before a person has to go looking for it.",
+  },
+  {
+    title: "Incident response and blameless review",
+    detail:
+      "When something breaks, the useful record is what happened, what the system did, and what will change. The review is about the system, not a person.",
+  },
+  {
+    title: "Runbooks and cutover docs",
+    detail:
+      "Scheduled jobs, migrations, and publish gates need a written path: how to run them, how to stop them, and how to cut over without guessing.",
+  },
+  {
+    title: "Safety gates",
+    detail:
+      "Procurement automation stays in DRY_RUN by default, with live-purchase gating. The publish guard refuses unsafe listings and writes a refusal record instead of shipping the mistake.",
+  },
+  {
+    title: "Hybrid infrastructure",
+    detail:
+      "DigitalOcean droplets, on-prem Windows and Linux servers, a Tailscale mesh, Postgres with Alembic migrations, Docker, and GitHub Actions CI.",
+  },
+];
+
+export const fitMatrix = [
+  { requirement: "Linux", evidence: "Platform work on Linux hosts, containers, and scheduled jobs.", status: "In practice" },
+  { requirement: "Networking", evidence: "Tailscale mesh across on-prem and cloud services.", status: "In practice" },
+  { requirement: "Automation", evidence: "Pollers, cron supervisors, and gated procurement jobs.", status: "In practice" },
+  { requirement: "Observability", evidence: "Health checks, job alerts, and operational monitors.", status: "In practice" },
+  { requirement: "Databases", evidence: "Postgres schemas and Alembic migrations for operational data.", status: "In practice" },
+  { requirement: "CI/CD", evidence: "GitHub Actions CI on warehouse and policy changes.", status: "In practice" },
+  { requirement: "On-call habits", evidence: "Alerting, dry-run defaults, and written recovery paths.", status: "In practice" },
+  { requirement: "Python scripting", evidence: "Pipelines, APIs, and automation in Python.", status: "In practice" },
+  {
+    requirement: "Kubernetes",
+    evidence: "Actively building. Upcoming demo: k3s with Prometheus and Grafana.",
+    status: "Actively building",
+  },
+  {
+    requirement: "Terraform",
+    evidence: "Actively building. Upcoming demo: Terraform for the k3s reliability lab.",
+    status: "Actively building",
+  },
+];
+
+export const commitStats = {
+  yearLabel: "2,100+ commits in 2026",
+  yearValue: 2100,
+  allTimeLabel: "5,000+ commits all-time",
+  allTimeValue: 5000,
+  footnote: "GitHub, default branches, as of Jan 2027",
+};
+
+export const homeLab = {
+  heading: "The stack",
+  summary:
+    "A hybrid home lab and work mesh. Sentinel is the always-on home server. Pilot is the main workstation. AccelingPC is the always-on on-prem work server. A DigitalOcean droplet runs the pollers. Tailscale connects them. Names below are friendly labels only.",
+  mesh: "Tailscale mesh",
+  nodes: [
+    {
+      id: "sentinel",
+      name: "Sentinel",
+      role: "Always-on home server",
+      detail:
+        "Linux and Windows host for the Postgres database, MCP servers, and scheduled jobs.",
+      asset: "/assets/models/sentinel.glb",
+    },
+    {
+      id: "pilot",
+      name: "Pilot",
+      role: "Main workstation",
+      detail: "Primary Windows workstation for day-to-day engineering.",
+      asset: "/assets/models/pilot.glb",
+    },
+    {
+      id: "accelingpc",
+      name: "AccelingPC",
+      role: "On-prem work server",
+      detail: "Always-on on-prem server for Acceling platform work.",
+      asset: "/assets/models/accelingpc.glb",
+    },
+    {
+      id: "droplet",
+      name: "Droplet",
+      role: "Cloud pollers",
+      detail: "DigitalOcean droplet that runs distributor and market-data pollers.",
+      asset: "/assets/models/droplet.glb",
+    },
+  ],
+};
+
+export const assetSlots = {
+  headshot: "/assets/headshot.webp",
+  heroRender: "/assets/hero-render.webp",
+  labLoop: "/assets/lab-loop.mp4",
+  labPoster: "/assets/lab-poster.webp",
+};
+
+export const accelingPlatform = {
+  role: "Director of Data Engineering & AI Solutions",
+  company: "Acceling Software LLC",
+  summary:
+    "As Director of Data Engineering & AI Solutions, I orchestrated the whole Acceling platform and team. My scope covered data engineering, software engineering, data design, and AI solutions. The writeups stay high-level because the repositories are private.",
+  flow: [
+    {
+      id: "onprem",
+      label: "On-prem worker",
+      detail: "Dedicated workstation app that runs listing and automation scripts.",
+    },
+    {
+      id: "cron",
+      label: "Cron / ingest",
+      detail: "Scheduled jobs that feed AutoSync over HTTP, with supervision and alerting.",
+    },
+    {
+      id: "api",
+      label: "AutoSync API",
+      detail: "FastAPI backend for the multi-company operations dashboard.",
+    },
+    {
+      id: "dash",
+      label: "AutoSync dashboard",
+      detail: "Next.js multi-company interface with proxy routing, APIs, and charts.",
+    },
+    {
+      id: "aidgent",
+      label: "AiDGENT",
+      detail: "Scheduling web app plus a FastAPI document-parsing service.",
+    },
+  ],
+  repos: [
+    {
+      name: "Autosync",
+      stack: "JavaScript · Next.js",
+      role: "Orchestrated",
+      description:
+        "Multi-company dashboard on a cloud database, using proxy routing, APIs, and charts. The Next.js app serves separate company workflows with Microsoft Entra ID sign-in.",
+    },
+    {
+      name: "AutoSync-API",
+      stack: "Python · FastAPI",
+      role: "Orchestrated",
+      description:
+        "FastAPI backend for the AutoSync platform, with authenticated routes, health checks, audit logging, and database migrations.",
+    },
+    {
+      name: "Autosync-Cron",
+      stack: "Python",
+      role: "Orchestrated",
+      description:
+        "Windows-friendly scheduled jobs that feed AutoSync over HTTP. A supervisor runs long-running, interval, and calendar jobs, with an ops monitor and failure alerts.",
+    },
+    {
+      name: "AiDGENT",
+      stack: "JavaScript · Next.js",
+      role: "Orchestrated",
+      description:
+        "Web application for service scheduling and Notice of Action document workflows, including PDF intake, schedule generation, and eligibility checks.",
+    },
+    {
+      name: "AiDGENT-API",
+      stack: "Python · FastAPI",
+      role: "Orchestrated",
+      description:
+        "Document-parsing API that extracts structured data from PDFs. Deployed as a containerized FastAPI service behind an API gateway.",
+    },
+    {
+      name: "Acceling-Software",
+      stack: "TypeScript · Next.js",
+      role: "Orchestrated",
+      description:
+        "Acceling Software product and marketing site. Public site: accelingsoftware.com.",
+      href: "https://www.accelingsoftware.com/",
+    },
+    {
+      name: "Acceling_Software_on_prem_workstation",
+      stack: "Python",
+      role: "Built / directed",
+      description:
+        "On-prem workstation app that runs Absolute Caregivers listing and automation scripts, with a guardian process and local monitor.",
+    },
+    {
+      name: "serverless_acceling_software_api_router",
+      stack: "Next.js · Neon Postgres",
+      role: "Built",
+      description:
+        "Next.js serverless API architecture connected to Neon serverless Postgres.",
+    },
+  ],
+};
+
+export const rigPlatform = {
+  company: "Riley Investment Group LLC",
+  role: "CEO · side venture",
+  summary:
+    "A side venture alongside the engineering career. Riley Investment Group is a hardware and infrastructure-as-a-service business. The systems behind it are the reliability work: pollers, a Postgres warehouse, market-data sync, a publish guard, and gated automation.",
+  systems: [
+    {
+      name: "Distributor pollers",
+      detail: "Price and availability checks with Discord alerts and gated purchasing that stays in DRY_RUN by default.",
+    },
+    {
+      name: "Postgres warehouse",
+      detail: "Operational schema and Alembic migrations for merchandise, dropship, and sync state.",
+    },
+    {
+      name: "eBay market-data sync",
+      detail: "Quota-aware market-data sync that lands results in the warehouse.",
+    },
+    {
+      name: "Publish guard",
+      detail: "Fail-closed pre-publish policy check that refuses unsafe listings and records the refusal.",
+    },
+    {
+      name: "Gated automation",
+      detail: "Procurement jobs that stay behind dry-run and human approval gates.",
+    },
+  ],
+};
+
+export const personalRepos = [
+  {
+    name: "seth-riley-portfolio",
+    href: "https://github.com/Setheryd/seth-riley-portfolio",
+    isPrivate: false,
+    description: "This public portfolio site.",
+  },
+  {
+    name: "pokemon-card-analyzer",
+    href: "https://github.com/Setheryd/pokemon-card-analyzer",
+    isPrivate: false,
+    description: "Personal project that identifies and values Pokémon cards from an image using public APIs and OCR.",
+  },
+  {
+    name: "ClearChromeCache",
+    href: "https://github.com/Setheryd/ClearChromeCache",
+    isPrivate: false,
+    description: "Chrome extension that clears browser cache on a user-defined interval.",
+  },
+  {
+    name: "Adhere-API",
+    isPrivate: true,
+    description: "API for automated healthcare eligibility status checks.",
+  },
+  {
+    name: "Adhere-WebApp",
+    isPrivate: true,
+    description: "Web app for automated compliance workflows.",
+  },
+  {
+    name: "Visit-Note-Generation",
+    isPrivate: true,
+    description: "Python system that generates visit notes from source data.",
+  },
+  {
+    name: "PrivatePayLTSS",
+    isPrivate: true,
+    description: "Private-pay client portal with authentication and Stripe payments.",
+  },
+  {
+    name: "serverless_acceling_software_api_router",
+    isPrivate: true,
+    description: "Next.js serverless API connected to Neon Postgres.",
+  },
+  {
+    name: "RileyInvestmentGroupVM",
+    isPrivate: true,
+    description: "Virtual-machine data engine that populates a warehouse.",
+  },
+  {
+    name: "ShortQRL",
+    isPrivate: true,
+    description: "API for QR codes and short links.",
+  },
+  {
+    name: "Pavillio-EMR-API",
+    isPrivate: true,
+    description: "Integration that reads and writes EMR records through an exposed API.",
+  },
+  {
+    name: "Waiver-Eligibility-Status",
+    isPrivate: true,
+    description: "Python project for waiver eligibility status checks.",
+  },
+  {
+    name: "forms.absolutecaregivers.com",
+    isPrivate: true,
+    description: "Employee form app for questionnaire submission.",
+  },
+  {
+    name: "forms.abilityhomehealthservices.com",
+    isPrivate: true,
+    description: "Tokenized form app with automated email links.",
+  },
+  {
+    name: "riley-realty",
+    isPrivate: true,
+    description: "Real-estate web project.",
+  },
+  {
+    name: "multifamily",
+    isPrivate: true,
+    description: "Multifamily deal finder for a real-estate portfolio.",
+  },
+];
 
 export const projects = [
   {
@@ -40,8 +368,8 @@ export const projects = [
     name: "Hybrid on-prem / cloud ops",
     href: null,
     description:
-      "Windows servers running Docker services and scheduled jobs, connected over Tailscale, with Azure Container Apps and DigitalOcean on the cloud side.",
-    tags: ["Docker", "Windows", "Tailscale", "Azure", "DigitalOcean"],
+      "Sentinel, Pilot, AccelingPC, and a DigitalOcean droplet running Docker services, Postgres, and scheduled jobs, connected over a Tailscale mesh.",
+    tags: ["Docker", "Windows", "Linux", "Tailscale", "DigitalOcean"],
     isPrivate: true,
   },
   {
@@ -51,14 +379,6 @@ export const projects = [
       "A fleet of coordinated AI agents that run procurement operations behind human approval gates.",
     tags: ["AI Agents", "Automation", "Human-in-the-loop", "Ops"],
     isPrivate: true,
-  },
-  {
-    name: "RIG storefront",
-    href: "https://www.rileyinvestmentgroup.com",
-    description:
-      "Riley Investment Group storefront built with Next.js and Stripe Checkout for direct hardware sales.",
-    tags: ["Next.js", "Stripe", "E-commerce"],
-    isPrivate: false,
   },
   {
     name: "Adhere-API",
@@ -243,21 +563,11 @@ export const skills = [
   },
   {
     category: "Currently learning",
-    items: ["Kubernetes (learning)", "Terraform (learning)"],
+    items: ["Kubernetes (actively building)", "Terraform (actively building)"],
   },
 ];
 
 export const experience = [
-  {
-    title: "CEO & Founder",
-    company: "Riley Investment Group LLC",
-    duration: "Feb 2026 – Present",
-    details: [
-      "Founded and operate an Indianapolis computer-hardware reseller selling through an eBay store and a direct storefront.",
-      "Stock and sell SSDs from owned inventory, and fulfill additional catalog through distributor dropship from TD SYNNEX and D&H.",
-      "Source and sell high-end GPUs and servers, and run the catalog, checkout, and operations systems behind the business.",
-    ],
-  },
   {
     title: "Director of Data Engineering & AI Solutions",
     company: "Acceling Software LLC",
@@ -304,6 +614,15 @@ export const experience = [
     details: [
       "Managed construction projects valued at up to $15M, leveraging MS Project to track timelines, analyze costs, and improve estimate accuracy.",
       "Analyzed cross-departmental datasets (Sales, Finance) to identify performance trends and provide data-driven recommendations.",
+    ],
+  },
+  {
+    title: "CEO & Founder",
+    company: "Riley Investment Group LLC",
+    duration: "Feb 2026 – Present",
+    details: [
+      "Side venture: hardware and infrastructure-as-a-service, kept separate from the engineering career.",
+      "Operate the reliability systems behind the business: distributor pollers, a Postgres warehouse, market-data sync, a publish guard, and gated automation.",
     ],
   },
 ];

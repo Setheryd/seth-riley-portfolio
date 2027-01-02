@@ -14,9 +14,7 @@ export default function Footer() {
           {' · '}
           <a href={site.resumePath}>Résumé</a>
           {' · '}
-          <a href="https://www.rileyinvestmentgroup.com" target="_blank" rel="noopener noreferrer">
-            RIG
-          </a>
+          <a href={`mailto:${site.email}`}>Email</a>
         </p>
       </div>
     </footer>

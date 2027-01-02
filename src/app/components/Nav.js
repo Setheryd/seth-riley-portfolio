@@ -5,9 +5,12 @@ import { site } from '@/app/data';
 import ThemeToggle from './ThemeToggle';
 
 const links = [
+  { href: '#mission', label: 'Mission' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#sre', label: 'SRE' },
+  { href: '#acceling', label: 'Acceling' },
   { href: '#projects', label: 'Work' },
-  { href: '#demo', label: 'Demo' },
-  { href: '#skills', label: 'Stack' },
+  { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -75,6 +78,9 @@ export default function Nav() {
         </a>
         <a href={site.linkedin} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
           LinkedIn
+        </a>
+        <a href={`mailto:${site.email}`} onClick={() => setOpen(false)}>
+          Email
         </a>
       </div>
     </header>
