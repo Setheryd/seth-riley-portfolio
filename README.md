@@ -40,3 +40,43 @@ This cinematic dark redesign adapts patterns from the following sources. Impleme
 - [CTA.gallery](https://www.cta.gallery) — Full-bleed closing CTA. Used in the contact panel.
 - [affectUI](https://www.affectui.com) — Agent observability / vitals cards. Used in the labeled sample-data ops console.
 - [Evil Charts](https://evilcharts.com) — Glowing line / latency area charts. Used for the demo latency trace (sample data only).
+
+## Credits
+
+- NVIDIA SimReady Assets (CC BY 4.0): `computer_desktop_tower_a01`, used as the Pilot workstation model. Source: https://huggingface.co/datasets/nvidia/simready-assets
+- Mint, CC0 1.0: Data Center Server Rack, Graphics Card, and CPU Processor Chip. Used because SimReady had no server rack, GPU, network switch, or chip. Poly Pizza was unreachable from this environment.
+- Network switch: no suitable free model was available, so the droplet node keeps a procedural fallback when a model is absent. The current droplet slot uses the CC0 graphics card.
+
+## Asset slots
+
+Optional files can be dropped into `public/assets`. If a file is missing, the site keeps the procedural fallback.
+
+| Slot | Path | Size / format |
+| --- | --- | --- |
+| Headshot | `public/assets/headshot.webp` | 1200×1200, WebP or PNG |
+| Hero render | `public/assets/hero-render.webp` | 2400×1600, WebP |
+| Hero loop | `public/assets/hero-loop.mp4` | 1920×1080, H.264, muted, under 8s |
+| Topology loop | `public/assets/topology-loop.mp4` | 1920×1080, H.264, muted |
+| Open Graph card | `public/assets/og-card.png` | 1200×630, PNG |
+| Sentinel model | `public/assets/models/sentinel.glb` | GLB, under 2 MB |
+| Pilot model | `public/assets/models/pilot.glb` | GLB, under 2 MB |
+| AccelingPC model | `public/assets/models/acceling-pc.glb` | GLB, under 2 MB |
+| Droplet model | `public/assets/models/droplet.glb` | GLB, under 2 MB |
+
+Mission and about copy lives in `src/app/data.js` so later LinkedIn notes can replace it without touching layout code.
+
+## Acceling platform case studies
+
+The Acceling section is a public, sanitized write-up of director-led team delivery. Seth is team lead for the platform repositories, with 3,500+ of his own commits and oversight of implementations teammates committed. Studies use led, directed, owned, and architected. Where a teammate committed the base, the study says he directed the team that built it. Vendor names, internal paths, hostnames, PHI, and unverified savings figures are omitted.
+
+## Round 2 component map
+
+- React Bits Aurora / Split Text: `Starfield` nebula + hero letter reveal
+- Aceternity Spotlight / Tracing Beam: `CursorFX` spotlight, portrait orbit, experience beam
+- beUI magnetic/tactile buttons: CTA hover lift and glow
+- shadcn / coss ui: cards, badges, meters, nav
+- Recordmee / Refero: cinematic command-center palette
+- CTA.gallery: contact panel
+- affectUI observability cards: ops demo and Acceling architecture focus panel
+- Evil Charts: demo latency trace and illustrative commit heatmap styling
+- Custom WebGL nebula shader in `Starfield` (original, not a vendored kit)

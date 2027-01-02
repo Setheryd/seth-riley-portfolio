@@ -4,11 +4,15 @@ import { useEffect, useState } from 'react';
 import { site } from '@/app/data';
 
 const links = [
+  { href: '#mission', label: 'Mission' },
+  { href: '#sre', label: 'SRE' },
+  { href: '#fit', label: 'Fit' },
+  { href: '#acceling', label: 'Acceling' },
+  { href: '#stack', label: 'Stack' },
   { href: '#projects', label: 'Work' },
-  { href: '#demo', label: 'Demo' },
-  { href: '#skills', label: 'Stack' },
-  { href: '#websites', label: 'Sites' },
+  { href: '#skills', label: 'Skills' },
   { href: '#experience', label: 'Experience' },
+  { href: '#venture', label: 'Venture' },
   { href: '#contact', label: 'Contact' },
 ];
 

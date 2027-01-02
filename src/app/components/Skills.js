@@ -11,8 +11,8 @@ const Skills = ({ skills }) => {
           Core technologies
         </h2>
         <p className="section-lede">
-          Tools used in platform, data, and product work. Bar length reflects how many items are
-          listed in each category on this page, not a proficiency score.
+          Grouped the way the work is grouped: cloud and DevOps, data engineering, APIs, AI, and
+          visualization. Kubernetes and Terraform are marked actively building.
         </p>
       </Reveal>
       <div className="skills-layout">

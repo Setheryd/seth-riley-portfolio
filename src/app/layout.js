@@ -4,6 +4,7 @@ import { site } from './data';
 import Starfield from './components/Starfield';
 import SiteNav from './components/SiteNav';
 import Footer from './components/Footer';
+import CursorFX from './components/CursorFX';
 
 const syne = Syne({
   subsets: ['latin'],
@@ -91,6 +92,7 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <Starfield />
+        <CursorFX />
         <SiteNav />
         {children}
         <Footer />

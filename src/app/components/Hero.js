@@ -1,8 +1,6 @@
-import Image from 'next/image';
-import headshot from '@/app/assets/headshot.png';
 import { site } from '@/app/data';
-
-const nameLetters = site.name.split('');
+import CommitStats from './CommitStats';
+import PortraitPhoto from './PortraitPhoto';
 
 const Hero = () => (
   <section className="hero" aria-labelledby="hero-name">
@@ -30,15 +28,18 @@ const Hero = () => (
         </span>
       </h1>
       <p className="hero-role">{site.title}</p>
-      <p className="relocation-badge">{site.relocation}</p>
+      <p className="relocation-badge">{site.seeking}</p>
       <p className="hero-lede">
-        I build and operate reliable platform infrastructure — Linux, containers, scheduled jobs,
-        and cloud services — with a data and AI background that helps me keep production systems
-        observable, recoverable, and useful to the business.
+        From analyst to developer. I design the warehouse, ship the APIs, and operate the platform
+        underneath — Linux, containers, scheduled jobs, and cloud services — so production systems
+        stay observable and recoverable.
       </p>
       <div className="hero-actions">
-        <a href="#projects" className="btn btn-primary">
-          View work
+        <a href="#acceling" className="btn btn-primary">
+          Acceling platform
+        </a>
+        <a href="#stack" className="btn btn-ghost">
+          The stack
         </a>
         <a href={site.resumePath} className="btn btn-ghost" download>
           Download résumé
@@ -52,20 +53,7 @@ const Hero = () => (
           LinkedIn
         </a>
       </div>
-      <dl className="hero-telemetry">
-        <div>
-          <dt>Focus</dt>
-          <dd>Reliability & platforms</dd>
-        </div>
-        <div>
-          <dt>Base</dt>
-          <dd>Austin relocation</dd>
-        </div>
-        <div>
-          <dt>Ops</dt>
-          <dd>RIG · Megagrid</dd>
-        </div>
-      </dl>
+      <CommitStats />
     </div>
 
     <div className="hero-portrait">
@@ -74,16 +62,9 @@ const Hero = () => (
         <span className="portrait-corner tr" aria-hidden="true" />
         <span className="portrait-corner bl" aria-hidden="true" />
         <span className="portrait-corner br" aria-hidden="true" />
+        <div className="portrait-orbit" aria-hidden="true" />
         <div className="portrait-photo">
-          <Image
-            src={headshot}
-            alt="Headshot of Seth Riley, Data and Platform Engineer focused on site reliability"
-            width={420}
-            height={420}
-            sizes="(max-width: 899px) 280px, 380px"
-            priority
-            className="portrait-image"
-          />
+          <PortraitPhoto />
         </div>
         <p className="portrait-caption">
           <span>ID · SR-01</span>
