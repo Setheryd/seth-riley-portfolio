@@ -1,6 +1,22 @@
+import { IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google';
 import './globals.css';
-import VisualEffectsInitializer from './components/VisualEffectsInitializer';
+import './console.css';
+import AppChrome from './components/AppChrome';
 import { site } from './data';
+
+const sans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 const description =
   'Seth Riley is a data and platform engineer focused on site reliability, infrastructure, and production data systems. Open to relocation to Austin, TX.';
@@ -59,15 +75,20 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  themeColor: '#07090d',
+  width: 'device-width',
+  initialScale: 1,
+};
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
-        <VisualEffectsInitializer />
+        <AppChrome>{children}</AppChrome>
       </body>
     </html>
   );

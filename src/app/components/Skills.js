@@ -1,33 +1,31 @@
-import styles from '@/app/page.module.css';
-
-const Skills = ({ skills }) => (
-  <section id="skills" className={`${styles.section} gradient-bg`} aria-labelledby="skills-heading">
-    <h2 id="skills-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Core Technologies & Stack
-    </h2>
-    <div className={styles.skillsContainer}>
-      {skills.map((skillGroup, categoryIndex) => (
-        <div
-          className={`${styles.skillCategory} fade-in-up`}
-          key={skillGroup.category}
-          style={{ animationDelay: `${categoryIndex * 0.2}s` }}
-        >
-          <h3 className="text-glow">{skillGroup.category}</h3>
-          <div className={styles.skillItems}>
-            {skillGroup.items.map((item, skillIndex) => (
-              <span
-                key={item}
-                className={`${styles.skillItem} animated-svg hover-lift subtle-glow`}
-                style={{ animationDelay: `${categoryIndex * 0.2 + skillIndex * 0.05}s` }}
-              >
-                {item}
-              </span>
-            ))}
-          </div>
+export default function Skills({ skills }) {
+  return (
+    <section id="stack" className="section" aria-labelledby="stack-heading">
+      <div className="section-head">
+        <div>
+          <p className="kicker">Capability matrix</p>
+          <h2 id="stack-heading">Stack</h2>
         </div>
-      ))}
-    </div>
-  </section>
-);
-
-export default Skills;
+      </div>
+      <div className="stack-grid">
+        {skills.map((group) => (
+          <article className="panel stack-card" key={group.category}>
+            <h3>{group.category}</h3>
+            <ul>
+              {group.items.map((item) => {
+                const name = typeof item === 'string' ? item : item.name;
+                const status = typeof item === 'string' ? null : item.status;
+                return (
+                  <li className={status ? 'chip chip-building' : 'chip'} key={name}>
+                    {name}
+                    {status ? <span className="chip-status"> {status}</span> : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

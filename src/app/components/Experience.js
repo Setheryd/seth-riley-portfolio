@@ -1,39 +1,67 @@
-import styles from '@/app/page.module.css';
-
-const Experience = ({ experience }) => (
-  <section id="experience" className={`${styles.section} gradient-bg`} aria-labelledby="experience-heading">
-    <h2 id="experience-heading" className={`${styles.sectionTitle} fade-in-up hero-gradient`}>
-      Professional Experience
-    </h2>
-    <div className={styles.timeline}>
-      {experience.map((job, index) => (
-        <article
-          className={`${styles.timelineItem} fade-in-up timeline-dot-gradient`}
-          key={`${job.company}-${job.title}`}
-          style={{ animationDelay: `${index * 0.3}s` }}
-        >
-          <h3 className="text-glow">{job.title}</h3>
-          <p>
-            <strong>{job.company}</strong>
-          </p>
-          {job.duration ? (
+export default function Experience({ experience, sideVenture, education, certifications }) {
+  return (
+    <section id="experience" className="section" aria-labelledby="experience-heading">
+      <div className="section-head">
+        <div>
+          <p className="kicker">Change log</p>
+          <h2 id="experience-heading">Experience</h2>
+        </div>
+      </div>
+      <div className="timeline">
+        {experience.map((job) => (
+          <article className="panel timeline-item" key={`${job.company}-${job.title}`}>
+            <h3>{job.title}</h3>
             <p>
-              <em>{job.duration}</em>
+              <strong>{job.company}</strong>
+              {job.duration ? ` · ${job.duration}` : ''}
             </p>
-          ) : null}
-          {job.details && (
-            <ul>
-              {job.details.map((detail) => (
-                <li key={detail} className="animated-svg">
-                  {detail}
-                </li>
-              ))}
-            </ul>
-          )}
+            {job.details ? (
+              <ul>
+                {job.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+            ) : null}
+          </article>
+        ))}
+      </div>
+      {education ? (
+        <article className="panel timeline-item">
+          <p className="kicker">Education</p>
+          <h3>{education.degree}</h3>
+          <p>
+            <strong>{education.school}</strong> · {education.years}
+          </p>
         </article>
-      ))}
-    </div>
-  </section>
-);
-
-export default Experience;
+      ) : null}
+      {certifications?.length ? (
+        <article className="panel timeline-item">
+          <p className="kicker">Certifications</p>
+          <h3>Licenses and certifications</h3>
+          <ul>
+            {certifications.map((cert) => (
+              <li key={cert.name}>
+                {cert.name} · {cert.issuer} · {cert.issued}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+      {sideVenture ? (
+        <article className="panel timeline-item side-venture-card">
+          <p className="kicker">Side venture</p>
+          <h3>{sideVenture.title}</h3>
+          <p>
+            <strong>{sideVenture.company}</strong>
+            {sideVenture.duration ? ` · ${sideVenture.duration}` : ''}
+          </p>
+          <ul>
+            {sideVenture.details.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
+        </article>
+      ) : null}
+    </section>
+  );
+}
