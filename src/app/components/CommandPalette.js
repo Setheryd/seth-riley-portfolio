@@ -13,7 +13,12 @@ export default function CommandPalette({ open, onClose }) {
         label: item.label,
         run: () => document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" }),
       })),
-      { id: "resume", label: "Download résumé", run: () => { window.location.href = site.resumePath; } },
+      { id: "resume", label: "Download résumé", run: () => {
+        const link = document.createElement("a");
+        link.href = site.resumePath;
+        link.download = site.resumeDownload;
+        link.click();
+      } },
       { id: "linkedin", label: "LinkedIn", run: () => window.open(site.linkedin, "_blank", "noopener,noreferrer") },
     ],
     []

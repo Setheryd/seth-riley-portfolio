@@ -1,0 +1,4 @@
+Contact: mailto:seth.riley@comcast.net
+Expires: 2028-01-02T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://seth-riley.com/.well-known/security.txt

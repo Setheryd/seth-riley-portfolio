@@ -1,0 +1,10 @@
+/* TEAM */
+Seth Riley
+Site: https://seth-riley.com
+Location: Zionsville, Indiana
+
+/* SITE */
+Last update: 2027-01-02
+Language: English
+Standards: HTML, CSS, JavaScript
+Components: Next.js, React, Three.js

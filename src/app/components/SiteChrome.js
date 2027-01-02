@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { navItems, site } from "@/app/data";
 import { useLook } from "./ThemeProvider";
@@ -86,7 +87,7 @@ export default function SiteChrome({ children }) {
   return (
     <>
       <header className="site-nav">
-        <a href="#overview" className="brand">{site.name}</a>
+        <a href="#overview" className="brand"><Image src="/icons/icon-192.png" alt="" width={28} height={28} />{site.name}</a>
         <nav aria-label="Primary">
           {navItems.slice(1, 8).map((item) => (
             <a key={item.id} href={`#${item.id}`}>{item.label}</a>

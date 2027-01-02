@@ -5,6 +5,14 @@ import { persistLook, readStoredLook } from "@/app/lib/theme";
 
 const ThemeContext = createContext({ look: "clean", setLook: () => {} });
 
+function syncChrome(look) {
+  const dark = look !== "clean";
+  const theme = document.querySelector('meta[name="theme-color"]');
+  if (theme) theme.setAttribute("content", dark ? "#070b12" : "#fafafa");
+  const bar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (bar) bar.setAttribute("content", dark ? "black-translucent" : "default");
+}
+
 export function ThemeProvider({ children }) {
   const [look, setLookState] = useState("clean");
   const [flash, setFlash] = useState("");
@@ -13,6 +21,7 @@ export function ThemeProvider({ children }) {
     const initial = readStoredLook();
     setLookState(initial);
     document.documentElement.dataset.look = initial;
+    syncChrome(initial);
   }, []);
 
   const setLook = useCallback((next) => {
@@ -20,6 +29,7 @@ export function ThemeProvider({ children }) {
     const apply = () => {
       const value = persistLook(next);
       setLookState(value);
+      syncChrome(value);
     };
     if (reduce || next === look) {
       apply();

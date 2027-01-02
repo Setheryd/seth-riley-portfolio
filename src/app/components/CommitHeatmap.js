@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
+import { commitFootnote, commitStats } from "@/app/data";
 
-export default function CommitHeatmap() {
+export default function CommitHeatmap({ showHeatmap = false }) {
   const cells = useMemo(
     () =>
       Array.from({ length: 7 * 26 }, (_, index) => {
@@ -14,16 +15,22 @@ export default function CommitHeatmap() {
 
   return (
     <div className="commit-stats card">
-      <div>
-        <p className="commit-value">3,500+</p>
-        <p className="kicker">Acceling commits I authored</p>
-      </div>
-      <div className="heatmap" aria-hidden="true">
-        {cells.map((level, index) => (
-          <span key={index} data-level={level} />
+      <div className="commit-headline">
+        {commitStats.map((item) => (
+          <div key={item.label}>
+            <p className="commit-value">{item.value}</p>
+            <p className="kicker">{item.label}</p>
+          </div>
         ))}
       </div>
-      <p className="commit-footnote">Illustrative activity pattern beside the verified commit floor.</p>
+      {showHeatmap ? (
+        <div className="heatmap" aria-hidden="true">
+          {cells.map((level, index) => (
+            <span key={index} data-level={level} />
+          ))}
+        </div>
+      ) : null}
+      <p className="commit-footnote">{commitFootnote}</p>
     </div>
   );
 }

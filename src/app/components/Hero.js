@@ -5,6 +5,8 @@ import { site } from "@/app/data";
 import CommitHeatmap from "./CommitHeatmap";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { useLook } from "./ThemeProvider";
+import EmailLink from "./EmailLink";
+import ShareButton from "./ShareButton";
 
 export default function Hero() {
   const { look } = useLook();
@@ -38,12 +40,13 @@ export default function Hero() {
         <p className="lede">{site.summary}</p>
         <p className="seeking">{site.seeking}</p>
         <div className="actions">
-          <a className="btn btn-primary" href={site.resumePath}>Download résumé</a>
+          <a className="btn btn-primary" href={site.resumePath} download={site.resumeDownload}>Download résumé</a>
           <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a className="btn" href={`mailto:${site.email}`}>Email</a>
+          <EmailLink />
+          <ShareButton />
         </div>
         <ThemeSwitcher placement="hero" />
-        {look === "clean" ? <CommitHeatmap /> : null}
+        <CommitHeatmap showHeatmap={look === "clean"} />
       </div>
 
       <figure className={look === "cinematic" ? "portrait portrait-cinematic" : look === "clean" ? "portrait portrait-clean" : "portrait portrait-console"}>

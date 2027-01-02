@@ -1,3 +1,4 @@
+import Image from "next/image";
 import AnamorphReveal from "./components/AnamorphReveal";
 import Hero from "./components/Hero";
 import ArchitectureDiagram from "./components/ArchitectureDiagram";
@@ -20,6 +21,41 @@ import {
   autosync,
 } from "./data";
 import { accelingCases, architectureCaption } from "./cases";
+import EmailLink from "./components/EmailLink";
+import ShareButton from "./components/ShareButton";
+import { ogImage } from "./lib/share";
+
+export async function generateMetadata({ searchParams }) {
+  const params = await searchParams;
+  const theme = params?.theme;
+  const look = theme === "cinematic" || theme === "console" ? theme : "clean";
+  const image = ogImage(look);
+  const url = look === "clean" ? "https://seth-riley.com/" : `https://seth-riley.com/?theme=${look}`;
+  return {
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "profile",
+      firstName: "Seth",
+      lastName: "Riley",
+      locale: "en_US",
+      siteName: "Seth Riley",
+      title: "Seth Riley | Director of Data Engineering & AI Solutions",
+      description: site.description,
+      url,
+      images: [{
+        url: image,
+        secureUrl: image,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Seth Riley, Director of Data Engineering and AI Solutions",
+      }],
+    },
+    twitter: {
+      images: [{ url: image, alt: "Seth Riley, Director of Data Engineering and AI Solutions" }],
+    },
+  };
+}
 
 export default function HomePage() {
   return (
@@ -187,10 +223,14 @@ export default function HomePage() {
         <h2 id="contact-heading">Résumé, LinkedIn, or email</h2>
         <p className="lede">{site.seeking}</p>
         <div className="actions">
-          <a className="btn btn-primary" href={site.resumePath}>Download résumé</a>
+          <a className="btn btn-primary" href={site.resumePath} download={site.resumeDownload}>Download résumé</a>
           <a className="btn" href={site.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a className="btn" href={`mailto:${site.email}`}>Email</a>
+          <EmailLink />
+          <ShareButton />
+          <a className="btn" href="/Seth-Riley.vcf" download="Seth-Riley.vcf">Save contact</a>
         </div>
+        <p className="lede"><EmailLink className="email-plain" showAddress /></p>
+        <Image className="print-qr" src="/qr-site.svg" alt="QR code for https://seth-riley.com" width={128} height={128} />
       </section>
 
       <footer className="site-footer">

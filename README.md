@@ -1,11 +1,24 @@
 # Seth Riley Portfolio
 
-Public portfolio for [seth-riley.com](https://www.seth-riley.com). One content layer, three switchable aesthetics: Clean, Cinematic, and Console.
+Public portfolio for [seth-riley.com](https://seth-riley.com). One content layer, three switchable aesthetics: Clean, Cinematic, and Console.
+
+## Stack
+
+- Next.js 15 App Router, React 19, Three.js
+- Vercel Web Analytics and Speed Insights
+- Static share images in `public/og.jpg` and the per-theme `og-*.jpg` files
+
+## Scripts
 
 ```bash
 npm install
 npm run dev
+npm run lint
+npm run build
+npm start
 ```
+
+`npm run build` regenerates the icon set and the Open Graph images, then builds the site.
 
 Open [http://localhost:3000](http://localhost:3000). Share a look with `?theme=clean`, `?theme=cinematic`, or `?theme=console`.
 
@@ -15,7 +28,15 @@ Copy lives in `src/app/data.js` and `src/app/cases.js`. Keep it public: no secre
 
 ## Résumé
 
-The site links to `/resume.pdf`. See `PLACEHOLDERS.md` for the remaining drop-in.
+The download button serves `/resume.pdf` as `Seth-Riley-Resume.pdf`. Replace `public/resume.pdf` with the current résumé and keep that filename.
+
+## Search Console
+
+Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to the token from Google Search Console. The verification meta tag is rendered only when that variable is set. Redeploy after adding it.
+
+## Domains
+
+Canonical URLs use `https://seth-riley.com`. `next.config.mjs` redirects `www.seth-riley.com` to the apex. In Vercel, set `seth-riley.com` as the primary domain and keep the `www` redirect pointed at it.
 
 ## 3D credits
 
