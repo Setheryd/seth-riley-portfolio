@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { claimScene, releaseScene } from "@/app/lib/fx";
 
 const POSITIONS = {
   sentinel: [-1.7, 0.15, 0.1],
@@ -36,8 +37,16 @@ export default function LabScene({ nodes, activeId, onSelect }) {
       const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
       camera.position.set(0, 0.4, 6.2);
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       mount.appendChild(renderer.domElement);
+      renderer.domElement.style.touchAction = "pan-y";
+      const onLost = (event) => event.preventDefault();
+      renderer.domElement.addEventListener("webglcontextlost", onLost);
+      claimScene("lab", () => {
+        disposed = true;
+        cancelAnimationFrame(raf);
+        renderer.dispose();
+      });
       scene.add(new THREE.AmbientLight(0xffffff, 0.9));
       const key = new THREE.DirectionalLight(0xffffff, 1.2);
       key.position.set(2, 4, 3);
@@ -97,6 +106,7 @@ export default function LabScene({ nodes, activeId, onSelect }) {
         const width = mount.clientWidth || 640;
         const height = mount.clientHeight || 420;
         camera.aspect = width / Math.max(height, 1);
+        camera.position.z = camera.aspect < 0.85 ? 9.4 : 6.2;
         camera.updateProjectionMatrix();
         renderer.setSize(width, height);
       };
@@ -123,13 +133,15 @@ export default function LabScene({ nodes, activeId, onSelect }) {
           group.scale.setScalar(id === activeRef.current ? 1.08 : 1);
         });
         camera.lookAt(0, 0.1, 0);
-        renderer.render(scene, camera);
+        if (document.visibilityState === "visible") renderer.render(scene, camera);
         raf = requestAnimationFrame(tick);
       };
       tick();
       mount._cleanup = () => {
         window.removeEventListener("resize", resize);
         renderer.domElement.removeEventListener("pointerdown", onPointer);
+        renderer.domElement.removeEventListener("webglcontextlost", onLost);
+        releaseScene("lab");
       };
     });
 

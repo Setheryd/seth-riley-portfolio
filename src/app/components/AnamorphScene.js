@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { claimScene, isCoarsePointer, releaseScene } from "@/app/lib/fx";
 
 const TARGET_Y = 0.12;
 const TARGET_Z = 7.4;
@@ -92,8 +93,13 @@ export default function AnamorphScene({ progressRef, onAlign }) {
       camera.lookAt(lookAt);
       camera.updateMatrixWorld(true);
 
-      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer = new THREE.WebGLRenderer({ antialias: !isCoarsePointer(), alpha: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const canvas = renderer.domElement;
+      canvas.style.touchAction = "pan-y";
+      canvas.style.pointerEvents = "none";
+      const onLost = (event) => event.preventDefault();
+      canvas.addEventListener("webglcontextlost", onLost);
       renderer.setClearColor(0x000000, 0);
       mount.appendChild(renderer.domElement);
       scene.add(new THREE.AmbientLight(0xffffff, 0.7));
@@ -113,7 +119,7 @@ export default function AnamorphScene({ progressRef, onAlign }) {
       };
       resize();
 
-      const sampled = sampleGlyphs(window.innerWidth < 1100 ? 1100 : 1500);
+      const sampled = sampleGlyphs(isCoarsePointer() ? 640 : window.innerWidth < 1100 ? 1100 : 1500);
       const samples = sampled.points;
       const visibleHeight = 2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * TARGET_Z;
       const nameWidth = visibleHeight * camera.aspect * 0.7;
@@ -183,9 +189,27 @@ export default function AnamorphScene({ progressRef, onAlign }) {
 
       let lastLook = document.documentElement.dataset.look;
       window.addEventListener("resize", resize);
+      let visible = true;
+      const visibility = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+      });
+      visibility.observe(mount);
+      const onHide = () => {
+        visible = document.visibilityState === "visible" && visible;
+      };
+      document.addEventListener("visibilitychange", onHide);
+      claimScene("reveal", () => {
+        disposed = true;
+        cancelAnimationFrame(raf);
+        renderer.dispose();
+      });
       let lastAligned = null;
       const tick = () => {
         if (disposed) return;
+        if (!visible || document.visibilityState !== "visible") {
+          raf = requestAnimationFrame(tick);
+          return;
+        }
         const look = document.documentElement.dataset.look;
         if (look !== lastLook) {
           lastLook = look;
@@ -211,7 +235,13 @@ export default function AnamorphScene({ progressRef, onAlign }) {
         raf = requestAnimationFrame(tick);
       };
       tick();
-      cleanup = () => window.removeEventListener("resize", resize);
+      cleanup = () => {
+        window.removeEventListener("resize", resize);
+        document.removeEventListener("visibilitychange", onHide);
+        visibility.disconnect();
+        canvas.removeEventListener("webglcontextlost", onLost);
+        releaseScene("reveal");
+      };
     };
 
     start();

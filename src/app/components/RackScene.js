@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { claimScene, onScrollFrame, releaseScene, sectionProgress } from "@/app/lib/fx";
 
 const PARTS = [
   { id: "compute", label: "Compute", node: "Sentinel", assembled: [0, 0.55, 0], slide: [0, 0.55, 1.35], topology: [0, 0.2, 0] },
@@ -118,8 +119,17 @@ export default function RackScene() {
       camera.position.set(1.8, 0.8, 6.4);
       camera.lookAt(0, 0.1, 0);
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.4));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       mount.appendChild(renderer.domElement);
+      renderer.domElement.style.touchAction = "pan-y";
+      renderer.domElement.style.pointerEvents = "none";
+      const onLost = (event) => event.preventDefault();
+      renderer.domElement.addEventListener("webglcontextlost", onLost);
+      claimScene("rack", () => {
+        disposed = true;
+        cancelAnimationFrame(frame);
+        renderer.dispose();
+      });
       scene.add(new THREE.AmbientLight(0xd7e6f2, 0.75));
       const key = new THREE.DirectionalLight(0xffffff, 1.25);
       key.position.set(2, 3, 4);
@@ -145,6 +155,8 @@ export default function RackScene() {
         const width = mount.clientWidth || 800;
         const height = mount.clientHeight || 480;
         camera.aspect = width / Math.max(height, 1);
+        camera.position.set(camera.aspect < 0.85 ? 0 : 1.8, 0.8, camera.aspect < 0.85 ? 9.6 : 6.4);
+        camera.lookAt(0, 0.2, 0);
         camera.updateProjectionMatrix();
         renderer.setSize(width, height, false);
       };
@@ -163,9 +175,8 @@ export default function RackScene() {
       const render = (time) => {
         if (disposed) return;
         frame = requestAnimationFrame(render);
-        const rect = section.getBoundingClientRect();
-        const span = Math.max(section.offsetHeight - window.innerHeight, 1);
-        const progress = Math.min(Math.max(-rect.top / span, 0), 1);
+        if (document.visibilityState !== "visible") return;
+        const progress = sectionProgress(section);
         const explode = Math.min(progress / 0.42, 1);
         const reform = Math.min(Math.max((progress - 0.48) / 0.42, 0), 1);
         PARTS.forEach((part, index) => {
@@ -196,7 +207,11 @@ export default function RackScene() {
       };
       render(0);
       window.addEventListener("resize", resize);
-      cleanup = () => window.removeEventListener("resize", resize);
+      cleanup = () => {
+        window.removeEventListener("resize", resize);
+        renderer.domElement.removeEventListener("webglcontextlost", onLost);
+        releaseScene("rack");
+      };
     });
 
     return () => {

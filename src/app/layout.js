@@ -16,6 +16,12 @@ const syne = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable:
 const description =
   "Seth Riley is Director of Data Engineering & AI Solutions. He builds the Autosync platform, the AutoSync-API data layer, and the reliability practices around them.";
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
 export const metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} | ${site.title}`, template: `%s | ${site.name}` },

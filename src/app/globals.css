@@ -53,7 +53,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-padding-top: calc(var(--nav-h) + 16px); }
 html, body { max-width: 100%; overflow-x: clip; background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
-body { min-height: 100vh; }
+body { min-height: 100svh; min-height: 100dvh; }
 [data-look="cinematic"] body {
   background:
     radial-gradient(900px 420px at 80% -10%, rgba(126, 224, 214, 0.12), transparent 55%),
@@ -130,10 +130,11 @@ h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 0.8rem; }
 .lab-layout { display: grid; grid-template-columns: 1.3fr 0.7fr; align-items: stretch; }
 .lab-detail { padding: 0.4rem 0; }
 
-.reveal-section, .rack-section { height: 240vh; }
+.reveal-section, .rack-section { height: 240svh; height: 240dvh; }
 .reveal-sticky { position: sticky; top: var(--nav-h); padding: 1.2rem 1rem 1.5rem; }
-.scene-stage { position: relative; height: min(68vh, 640px); overflow: hidden; }
-.scene-canvas, .lab-canvas { width: 100%; height: 100%; }
+.scene-stage { position: relative; height: min(68svh, 640px); height: min(68dvh, 640px); overflow: hidden; }
+.scene-canvas, .lab-canvas { width: 100%; height: 100%; touch-action: pan-y; }
+.scene-canvas canvas, .lab-canvas canvas { touch-action: pan-y; }
 .lab-canvas { min-height: 420px; }
 .scene-fallback { min-height: 280px; display: grid; place-content: center; text-align: center; gap: 0.4rem; padding: 2rem; }
 .scene-hud { position: absolute; left: 1rem; bottom: 0.8rem; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
@@ -159,7 +160,7 @@ th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(
 .site-footer p { line-height: 1.5; }
 
 .look-switch {
-  position: fixed; right: 1rem; bottom: 1rem; z-index: 50;
+  position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 50;
   display: flex; gap: 0.35rem; align-items: center;
   padding: 0.4rem; border-radius: 999px; border: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg-elev) 92%, transparent); backdrop-filter: blur(12px);
@@ -181,8 +182,8 @@ th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(
 @keyframes console-reboot { 0% { opacity: 0; } 18% { opacity: 0.9; } 36% { opacity: 0.15; } 58% { opacity: 0.75; } 100% { opacity: 0; } }
 
 .theme-backdrop { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-.site-nav, .console-shell, main, .look-switch { position: relative; z-index: 1; }
-.look-switch { z-index: 50; }
+.site-nav, .console-shell, main { position: relative; z-index: 1; }
+.look-switch { position: fixed; z-index: 50; }
 .clean-paper {
   background-image:
     linear-gradient(rgba(23,23,23,0.045) 1px, transparent 1px),
@@ -264,11 +265,36 @@ th, td { text-align: left; padding: 0.7rem 0.5rem; border-bottom: 1px solid var(
 .palette-list button { text-align: left; background: transparent; color: var(--fg); border: 0; padding: 0.45rem 0.5rem; border-radius: 8px; cursor: pointer; }
 .rack-float-label { position: absolute; left: 0; top: 0; font-family: var(--font-mono); font-size: 0.72rem; color: var(--fg); pointer-events: none; }
 
+.menu-btn { display: none; }
 @media (max-width: 860px) {
   .hero, .split, .lab-layout, .console-body { grid-template-columns: 1fr; }
-  .console-sidebar { display: none; }
   .site-nav nav { display: none; }
-  h1 { font-size: 2.6rem; }
+  .menu-btn { display: inline-flex; }
+  .console-sidebar {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    height: auto;
+    z-index: 45;
+    background: var(--bg-elev);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom));
+  }
+  .console-sidebar.is-open { display: block; }
+  .console-sidebar nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+  h1 { font-size: clamp(2.2rem, 12vw, 2.8rem); }
+  .hero-name-stack { font-size: clamp(2.6rem, 16vw, 3.6rem); }
+  .look-switch-hero { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  .look-switch button { padding-inline: 0.55rem; }
+  .section, .hero, .site-footer { width: min(1120px, calc(100% - 1.25rem)); }
+  .console-topbar { gap: 0.4rem; padding: 0 0.6rem; }
+  .console-topbar .brand-lockup span, .console-topbar .clock, .console-topbar .live-pill { display: none; }
+  .console-topbar .brand-lockup strong { white-space: nowrap; }
+  .cmd-trigger { white-space: nowrap; }
+  .lab-canvas { min-height: 320px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .look-flash.is-on, .look-flash-console.is-on { animation: none; }
