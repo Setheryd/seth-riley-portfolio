@@ -14,6 +14,7 @@ function formatClock(date) {
 export default function SiteChrome({ children }) {
   const { look } = useLook();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [clock, setClock] = useState("");
   const [active, setActive] = useState("overview");
 
@@ -61,12 +62,15 @@ export default function SiteChrome({ children }) {
           <button type="button" className="cmd-trigger" onClick={() => setPaletteOpen(true)}>
             Search <kbd>⌘K</kbd>
           </button>
+          <button type="button" className="cmd-trigger menu-btn" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
+            {menuOpen ? "Close" : "Menu"}
+          </button>
         </header>
         <div className="console-body">
-          <aside className="console-sidebar">
+          <aside className={menuOpen ? "console-sidebar is-open" : "console-sidebar"}>
             <nav aria-label="Console">
               {navItems.map((item) => (
-                <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined}>
+                <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "true" : undefined} onClick={() => setMenuOpen(false)}>
                   {item.label}
                 </a>
               ))}
