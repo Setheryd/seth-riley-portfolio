@@ -36,7 +36,7 @@ Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to the token from Google Search Conso
 
 ## Domains
 
-Canonical URLs use `https://seth-riley.com`. `next.config.mjs` redirects `www.seth-riley.com` to the apex. In Vercel, set `seth-riley.com` as the primary domain and keep the `www` redirect pointed at it.
+Canonical URLs use `https://seth-riley.com`. Vercel currently redirects the apex to `www.seth-riley.com`. Do not add an app redirect from `www` back to the apex while that Vercel redirect is in place, or the two redirects loop. To make the apex primary, change the Vercel domain setting first, then add the app redirect.
 
 ## 3D credits
 
