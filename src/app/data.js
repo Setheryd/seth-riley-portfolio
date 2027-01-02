@@ -55,7 +55,7 @@ export const mission = {
 
 export const accelingProof = [
   { value: "650+", label: "engineering documents", detail: "Conservative count of internal Markdown docs across the Acceling repos, excluding small component READMEs." },
-  { value: "3,500+", label: "commits by Seth", detail: "Seth-authored commits on the default branches of the Acceling platform repos, as of Jan 2027." },
+  { value: "3,500+", label: "commits by Seth", detail: "His own commits on the Acceling platform repos, beside director-led team delivery, as of Jan 2027." },
   { value: "2,100+", label: "commits in 2026", detail: "GitHub default branches, as of Jan 2027." },
   { value: "2", label: "Azure environments", detail: "Staging and production on Azure Container Apps." },
 ];
@@ -71,10 +71,10 @@ export const accelingStudies = [
   {
     id: "migration",
     title: "Static Web Apps to Container Apps",
-    credit: "Led by Seth",
+    credit: "Led and architected by Seth",
     problem: "After a large merge, staging frontend deploys on Azure Static Web Apps started failing on platform limits: a package size ceiling near 250 MB and warm-up timeouts. An earlier staging build had already run out of memory near 2 GB.",
     constraints: "Production had to stay up. Sign-in redirect URIs, custom domains, TLS, and environment secrets had to move with the app. The API was already on Container Apps.",
-    action: "Seth treated the failures as platform packaging limits, not an application bug. He built a standalone Next.js image, added a GitHub Actions deploy that signs in to Azure with OIDC, and placed staging and production frontends in the same container environment as the API. Staging moved first. Production ran in parallel until the cutover.",
+    action: "Seth led the migration and treated the failures as platform packaging limits, not an application bug. The team shipped a standalone Next.js image, a GitHub Actions deploy that signs in to Azure with OIDC, and staging and production frontends in the same container environment as the API. Staging moved first. Production ran in parallel until the cutover.",
     stack: ["Next.js", "Docker", "Azure Container Apps", "Azure Container Registry", "GitHub Actions", "OIDC"],
     outcome: "Staging and production frontends run on Container Apps. The old Static Web Apps host was decommissioned after the cutover. No uptime or latency figures are published here.",
     sre: "The useful part is the migration discipline: diagnose the platform limit, move staging first, verify the same build on both hosts, and keep a rollback.",
@@ -90,12 +90,12 @@ export const accelingStudies = [
   {
     id: "scale",
     title: "Off-hours scale-to-zero",
-    credit: "Designed and driven by Seth",
+    credit: "Directed by Seth",
     problem: "The production API ran warm on a memory-heavy container. A diagnostic counted 625 worker kills in seven days with memory near the limit. Heavy scheduled routes were among the slowest.",
     constraints: "Staff traffic had to stay responsive during business hours. Background tabs kept polling. Scheduled jobs still had to run.",
-    action: "Seth set weekday daytime capacity separately from nights and weekends, when the app can scale to zero and wake on demand. He lengthened the night cooldown after open tabs caused repeated scale flapping and slow cold starts. An hourly reconcile corrects drift. When the hosted schedule dropped runs, an on-prem scheduled task began dispatching the workflow, and the hosted schedule stayed as backup.",
+    action: "Seth directed day and night capacity: weekday daytime stays warm, and nights and weekends can scale to zero and wake on demand. The night cooldown was lengthened after open tabs caused repeated scale flapping and slow cold starts. An hourly reconcile corrects drift. When the hosted schedule dropped runs, an on-prem scheduled task began dispatching the workflow, and the hosted schedule stayed as backup. He also directed the team that built the local cron-worker API, which runs the production API image on the workstation so heavy scheduled work stays off the cloud app.",
     stack: ["Azure Container Apps", "HTTP scaling", "GitHub Actions", "Windows Task Scheduler"],
-    outcome: "Day and night profiles are documented, with wake-on-demand outside business hours. No cost-savings figure is published.",
+    outcome: "Day and night profiles are documented, with wake-on-demand outside business hours. The local cron-worker API moved heavy scheduled work off the cloud app after the memory diagnostic. No cost-savings figure is published.",
     sre: "This is capacity work: separate the traffic profile from the idle profile, stop flapping, and do not trust a scheduler that silently skips runs.",
   },
   {
@@ -112,10 +112,10 @@ export const accelingStudies = [
   {
     id: "alembic",
     title: "Multi-database schema versioning",
-    credit: "Hardened and extended by Seth. The Alembic setup was started by a teammate.",
+    credit: "Directed by Seth, including the base setup committed by the team",
     problem: "Schema changes had to stay ordered across several PostgreSQL databases, across local, staging, and production, and across feature branches.",
     constraints: "A forked migration chain can leave staging stamped at a revision the branch does not contain.",
-    action: "Seth extended the per-database migration chains, hardened the migration wrapper with environment flags and a target banner, and added merge revisions. After two forked-head incidents, a chain-integrity test checked the revision graph without needing a database.",
+    action: "Seth directed the team that built the per-database Alembic setup, then led the later chain work: environment flags, a target banner, merge revisions, and a chain-integrity test added after two forked-head incidents. The test checks the revision graph without needing a database.",
     stack: ["PostgreSQL", "Alembic", "Python"],
     outcome: "About 386 migration files sit in the main API repo, with a guard against forked chains.",
     sre: "Database change control is release safety. Ordering, branch merges, and a graph check prevent a deploy from landing on the wrong schema.",
@@ -123,10 +123,10 @@ export const accelingStudies = [
   {
     id: "redis",
     title: "Redis L2 cache with database fallback",
-    credit: "Designed and driven by Seth",
+    credit: "Architected and directed by Seth",
     problem: "A heavy overlap-hours view was slow under repeated range queries.",
     constraints: "The cache had to fail open. If Redis was unavailable, the request still had to reach the in-process cache and the database.",
-    action: "Seth added a shared Redis cache behind the in-process cache, piloted it in staging, then enabled it in production on a private endpoint with public access disabled. The rollout was phased, with the shared cache switched off and then on.",
+    action: "Seth directed a shared Redis cache behind the in-process cache, piloted in staging, then enabled in production on a private endpoint with public access disabled. The rollout was phased, with the shared cache switched off and then on.",
     stack: ["Redis", "Private endpoint", "FastAPI", "PostgreSQL"],
     outcome: "The shared cache was enabled in production in December 2026. No latency numbers are published here.",
     sre: "A cache that fails open protects the request path. The database remains the source of truth.",
@@ -134,10 +134,10 @@ export const accelingStudies = [
   {
     id: "cron",
     title: "Cron fleet reliability",
-    credit: "Silent-failure detection and ops logging by Seth",
+    credit: "Directed by Seth, with hands-on work on silent-failure detection",
     problem: "Dozens of scheduled jobs run on a dedicated workstation. A job can exit successfully while logging errors, which hides the failure.",
     constraints: "Jobs need restart policy, a maintenance window, and an alert path that does not depend on someone watching a console.",
-    action: "Seth added silent-run detection that treats a successful exit as a failure when error counts, error lines, or tracebacks appear. The fleet already had a supervisor, a watchdog, and a job log contract. Run history is kept, and repeated failures alert.",
+    action: "Seth directed the cron fleet and led silent-run detection that treats a successful exit as a failure when error counts, error lines, or tracebacks appear. The fleet uses a supervisor, a watchdog, and a job log contract. Run history is kept, and repeated failures alert.",
     stack: ["Python", "Windows service", "Watchdog", "Teams and email alerts"],
     outcome: "Silent failures are promoted to failed runs, with recent history available for review.",
     sre: "A zero exit code is not health. Detection, restart, and alerting are the operating loop.",
@@ -145,7 +145,7 @@ export const accelingStudies = [
   {
     id: "observability",
     title: "API observability",
-    credit: "Driven by Seth",
+    credit: "Directed by Seth",
     problem: "Latency and error questions needed request-level evidence, not a single average.",
     constraints: "Metrics and logs had to stay free of request and response bodies.",
     action: "Request middleware records path, method, status, and response time. Monitoring views report p50, p95, and p99, slow endpoints, and grouped 404s. Cache hit and miss headers cover dashboard counters. Container logs go to the cloud log store, and OpenTelemetry was added.",
@@ -156,7 +156,7 @@ export const accelingStudies = [
   {
     id: "hipaa",
     title: "HIPAA security controls",
-    credit: "Platform controls across the team. Seth fixed CI login after an expired secret broke deploys, moving it to OIDC.",
+    credit: "Directed by Seth. He led the CI login fix after an expired secret broke deploys, moving authentication to OIDC.",
     problem: "A healthcare platform cannot log payloads, leave secrets in git, or rely on a client secret that expires.",
     constraints: "Sensitive identifiers need encryption and permission-gated reveal. Sign-in and automation credentials need separate lanes.",
     action: "API logging avoids request and response bodies. Sensitive identifiers are stored as ciphertext, with reveal gated by permission. Domain allow-listing is enforced on the server. CI authentication moved from an expiring client secret to OIDC after that secret expired and broke deploys.",
@@ -167,10 +167,10 @@ export const accelingStudies = [
   {
     id: "extension",
     title: "Internal Chrome extension",
-    credit: "Built by Seth",
+    credit: "Led by Seth",
     problem: "Staff who opened a visit link from the dashboard landed on the EVV vendor page, but the edit screen did not open from the URL, so they had to search by hand.",
     constraints: "The extension had to be permission-gated, distributable by policy, and tested without the live vendor site.",
-    action: "Seth built a Manifest V3 extension that finds the visit, runs the page search, opens the edit screen, and restores the link after login. Optional login fill stays in local extension storage. It ships with unit, harness, and fleet tests.",
+    action: "Seth led a Manifest V3 extension that finds the visit, runs the page search, opens the edit screen, and restores the link after login. Optional login fill stays in local extension storage. It ships with unit, harness, and fleet tests.",
     stack: ["Manifest V3", "Chrome extension", "Enterprise policy"],
     outcome: "The deep link opens the edit screen instead of stopping on the vendor landing page.",
     sre: "Removing a manual search step is reliability for the people who run the workflow, and the tests keep the helper from drifting.",
@@ -178,7 +178,7 @@ export const accelingStudies = [
   {
     id: "agents",
     title: "Agent-driven engineering and document pipelines",
-    credit: "Mostly Seth",
+    credit: "Directed by Seth",
     problem: "Document extraction and engineering changes needed guardrails before anything touched production data.",
     constraints: "Prompt logs cannot store document contents. Production writes need approval. The database target has to be verified first.",
     action: "The document API does OCR and model extraction, and was deployed to container apps on a private network with post-deploy checks. Report narratives use typed schemas and fail instead of returning blank output. Agent playbooks split work into review-sized tasks, verify the database target, and forbid production writes without approval.",
@@ -323,7 +323,7 @@ export const fitMatrix = [
 export const accelingPlatform = {
   role: "Director of Data Engineering & AI Solutions",
   summary:
-    "As Director of Data Engineering & AI Solutions, Seth’s scope covered data engineering, software engineering, data design, and AI solutions. He orchestrated the whole Acceling platform and team: multi-company dashboards, APIs, scheduled ingest, AI document tooling, an on-prem worker, the company web app, and a serverless API router.",
+    "As Director of Data Engineering & AI Solutions, Seth led the Acceling platform team across data engineering, software engineering, data design, and AI solutions. Delivery was director-led: he owned architecture and implementation oversight for the dashboards, APIs, scheduled ingest, AI document tooling, on-prem worker, company web app, and serverless API router, with 3,500+ commits of his own.",
   services: [
     {
       id: "autosync",
