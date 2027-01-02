@@ -933,9 +933,7 @@
 .anamorphic,
 .explode {
   height: 320vh;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+  width: 100%;
 }
 
 .anamorphic-static {
@@ -965,7 +963,7 @@
   position: absolute;
   z-index: 2;
   top: 5.2rem;
-  left: max(1rem, calc((100vw - 1180px) / 2));
+  left: 1rem;
   max-width: 28rem;
   pointer-events: none;
 }

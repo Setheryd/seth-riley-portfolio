@@ -47,7 +47,7 @@ CC0 does not require attribution. The credits are listed here and in the site fo
 
 ## Signature reveal
 
-The section after the hero is a full-viewport anamorphic scroll scene. Hundreds of instanced chips, board pieces, and cable segments stay fixed in space. Scrolling orbits the camera, and the name SETH RILEY lines up only near the middle of that scroll, filling about 70% of the stage. A short glint marks the lock, and the caption appears only while aligned. The next scroll beat explodes a server into compute, storage, network, and power, then reassembles those parts as Sentinel, Pilot, AccelingPC, and the droplet. Reduced motion and low-power small screens get a static fallback. Each canvas loads only when its section is near the viewport.
+The section after the hero is a full-viewport anamorphic scroll scene. Hundreds of instanced chips, board pieces, and cable segments stay fixed in space. Scrolling orbits the camera, and the name SETH RILEY lines up only near the middle of that scroll, filling about 70% of the stage. A short glint marks the lock, and the caption appears only while aligned. The next scroll beat slides compute, storage, a top-of-rack switch, and a PDU out of a rack frame, then reassembles those parts as Sentinel, Pilot, AccelingPC, and the droplet. The pinned stage stays to the right of the sidebar. Reduced motion and low-power small screens get a static fallback. Each canvas loads only when its section is near the viewport.
 
 ## Résumé placeholder
 

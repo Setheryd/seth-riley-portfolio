@@ -101,16 +101,26 @@ export default function AnamorphicReveal() {
       });
 
       const geometries = [
-        new THREE.BoxGeometry(1, 0.22, 0.62),
-        new THREE.BoxGeometry(0.72, 0.08, 0.48),
-        new THREE.CylinderGeometry(0.08, 0.08, 1.15, 5),
-        new THREE.BoxGeometry(0.55, 0.55, 0.06),
+        new THREE.BoxGeometry(1, 0.16, 0.62),
+        new THREE.CylinderGeometry(0.07, 0.07, 1.05, 6),
+        new THREE.BoxGeometry(0.12, 0.12, 0.42),
+        new THREE.TetrahedronGeometry(0.48, 0),
       ];
       const materials = [
-        new THREE.MeshStandardMaterial({ color: 0x7dd3fc, metalness: 0.55, roughness: 0.28, emissive: 0x08202c }),
-        new THREE.MeshStandardMaterial({ color: 0x5eead4, metalness: 0.35, roughness: 0.32, emissive: 0x06241f }),
-        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.4, roughness: 0.38, emissive: 0x2a1c04 }),
-        new THREE.MeshStandardMaterial({ color: 0x93c5fd, metalness: 0.6, roughness: 0.24, emissive: 0x0b1730 }),
+        new THREE.MeshStandardMaterial({ color: 0x1f7a45, metalness: 0.25, roughness: 0.42, emissive: 0x062414 }),
+        new THREE.MeshStandardMaterial({ color: 0xb87333, metalness: 0.85, roughness: 0.28, emissive: 0x2a1408 }),
+        new THREE.MeshStandardMaterial({ color: 0xe0b84a, metalness: 0.95, roughness: 0.18, emissive: 0x2a2208 }),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xd7f3ff,
+          metalness: 0.05,
+          roughness: 0.08,
+          transmission: 0.35,
+          thickness: 0.2,
+          iridescence: 1,
+          iridescenceIOR: 1.3,
+          transparent: true,
+          opacity: 0.82,
+        }),
       ];
 
       const dummy = new THREE.Object3D();
@@ -150,7 +160,7 @@ export default function AnamorphicReveal() {
 
       const scatter = new THREE.InstancedMesh(
         new THREE.BoxGeometry(0.16, 0.05, 0.1),
-        new THREE.MeshStandardMaterial({ color: 0x8fb4c9, metalness: 0.45, roughness: 0.34 }),
+        new THREE.MeshStandardMaterial({ color: 0x1b6b3a, metalness: 0.3, roughness: 0.4 }),
         140
       );
       for (let i = 0; i < 140; i += 1) {
